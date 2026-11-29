@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maqolachi — ilmiy maqola va nashr xizmati</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#fbf3e6;--cd:#fffaf2;--tx:#2b2118;--mu:#7d6c5c;--bd:#ecdfcb;--pr:#b4532a;--pr2:#cc6a3a;--on:#fff;--pl:#fbe7d6;--am:#e0a030;--al:#fcefcf;--gn:#2f6b4f;--gl:#e3efe6;--er:#b8352f;--el:#fbe3df;--sh:0 1px 2px rgba(90,50,20,.06),0 10px 30px rgba(120,70,30,.10);--fd:"Fraunces",Georgia,serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1410;--cd:#241c16;--tx:#f3e9dc;--mu:#b3a493;--bd:#3a2e24;--pr:#e68a5c;--pr2:#f0a07a;--on:#2a140a;--pl:#3a261b;--am:#f0b64d;--al:#3b2e13;--gn:#7fd0a6;--gl:#1b2e24;--er:#ff8f86;--el:#41211f;--sh:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1410;--cd:#241c16;--tx:#f3e9dc;--mu:#b3a493;--bd:#3a2e24;--pr:#e68a5c;--pr2:#f0a07a;--on:#2a140a;--pl:#3a261b;--am:#f0b64d;--al:#3b2e13;--gn:#7fd0a6;--gl:#1b2e24;--er:#ff8f86;--el:#41211f;--sh:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;margin:0}
+.top{max-width:1040px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.wm{display:flex;align-items:center;gap:10px;font:700 24px var(--fd);color:var(--pr)}.wm span{display:flex}
+.nv{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.nv button{border:0;background:none;color:var(--mu);font:600 14px var(--fb);padding:8px 14px;border-radius:99px;cursor:pointer}.nv button.on{background:var(--pl);color:var(--pr)}
+.me{display:flex;align-items:center;gap:8px;margin-left:8px;font-size:13px;color:var(--mu)}.av{width:30px;height:30px;border-radius:50%;background:var(--pr);color:var(--on);display:grid;place-items:center;font-weight:700}
+main{max-width:1040px;margin:0 auto;padding:6px 22px 80px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:26px;box-shadow:var(--sh);margin-bottom:20px}
+.mu{color:var(--mu)}.c{text-align:center}
+label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;padding:13px 15px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;transition:.15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pr2);box-shadow:0 0 0 4px var(--pl)}textarea{min-height:84px;resize:vertical}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);font:600 15px var(--fb);cursor:pointer;text-decoration:none;transition:.15s}.b:hover{border-color:var(--pr2)}
+.b.p{background:var(--pr);border-color:var(--pr);color:var(--on)}.b.p:hover{background:var(--pr2)}.b.a{background:var(--am);border-color:var(--am);color:#2a1a05}.b.dg{color:var(--er);border-color:var(--er)}.b.f{width:100%}.b.s{padding:8px 14px;font-size:13px;border-radius:10px}.b:disabled{opacity:.5;cursor:default}
+.ft{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}.ft .b{min-width:140px}
+.au{display:grid;grid-template-columns:1.05fr 1fr;border-radius:26px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--cd);margin-top:6px}@media(max-width:820px){.au{grid-template-columns:1fr}}
+.br{background:linear-gradient(150deg,#6e2910,#b4532a 58%,#dc9230);color:#fff;padding:46px 38px;position:relative;overflow:hidden}.br:before,.br:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}.br:before{width:320px;height:320px;right:-110px;top:-90px}.br:after{width:220px;height:220px;left:-70px;bottom:-80px}
+.br .lg{display:flex;align-items:center;gap:14px;position:relative;margin-bottom:26px}.br .lg b{font:700 34px var(--fd)}.br h1{font-size:30px;line-height:1.2;position:relative}.br p{opacity:.92;position:relative}.br li{list-style:none;display:flex;gap:10px;margin:14px 0;position:relative}.br ul{padding:0;margin:24px 0 0}
+.fm{padding:34px 38px}.fl{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font:700 22px var(--fd);color:var(--pr)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:8px}.seg button{border:0;background:none;padding:10px;border-radius:9px;font:600 14px var(--fb);color:var(--mu);cursor:pointer}.seg button.on{background:var(--cd);color:var(--pr);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hero{padding:14px 0 28px;position:relative}.hero:before{content:"";position:absolute;right:-40px;top:-30px;width:340px;height:240px;background:radial-gradient(closest-side,rgba(224,160,48,.28),transparent);z-index:-1}
+.hl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.hl h1{font-size:44px;line-height:1.05;color:var(--pr)}.hl p{margin:4px 0 0;font:600 18px var(--fd);color:var(--tx)}.hero>p{margin:14px 0 0;max-width:600px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.bh .chips{margin:0}.chips.sm .b{padding:6px 14px;font-size:13px}
+.bd{position:relative;height:340px;overflow:hidden;border-radius:16px;background:linear-gradient(var(--bg),var(--pl))}.bd:before,.bd:after{content:"";position:absolute;left:0;right:0;height:44px;z-index:2;pointer-events:none}.bd:before{top:0;background:linear-gradient(var(--bg),transparent)}.bd:after{bottom:0;background:linear-gradient(transparent,var(--pl))}
+.mq{animation:up linear infinite;padding:6px 12px}.bd:hover .mq,.bd:active .mq{animation-play-state:paused}@keyframes up{to{transform:translateY(-50%)}}
+.bi{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--cd);border:1px solid var(--bd);border-left:5px solid var(--pr);border-radius:14px;padding:13px 16px;margin:10px 0;cursor:pointer;transition:.15s}.bi.k{border-left-color:var(--am)}.bi:hover{transform:translateX(3px);box-shadow:var(--sh)}
+.bm{display:flex;flex-direction:column;gap:3px;min-width:0}.bm b{font-size:15px}.bm small,.br2 small{color:var(--mu)}.br2{text-align:right;display:flex;flex-direction:column;white-space:nowrap}.br2 b{font:700 17px var(--fd);color:var(--pr)}
+.fn{font-size:12px;margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.sv{padding:28px;border-radius:22px;border:1.5px solid var(--bd);background:var(--cd);display:flex;flex-direction:column;gap:6px}.sv.hl2{background:linear-gradient(150deg,#8d3a17,#b4532a);border-color:var(--pr);color:#fff}.sv.hl2 .mu{color:rgba(255,255,255,.85)}
+.sv .ic{width:48px;height:48px;border-radius:14px;background:var(--pl);color:var(--pr);display:grid;place-items:center;margin-bottom:8px}.sv.hl2 .ic{background:rgba(255,255,255,.18);color:#fff}
+.sv h3{font-size:22px}.pc{font:700 26px var(--fd);margin:6px 0}.sv ul{margin:4px 0 18px;padding-left:18px}.sv .b{margin-top:auto}
+.stp{display:flex;align-items:center;gap:10px;margin:6px 0 22px;flex-wrap:wrap}.stp span{display:flex;align-items:center;gap:8px;color:var(--mu);font-weight:600;font-size:14px}.stp i{width:28px;height:28px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-style:normal;font-size:13px}.stp .on{color:var(--pr)}.stp .on i{background:var(--pr);color:var(--on)}.stp u{flex:1;height:2px;background:var(--bd);min-width:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips .b{padding:10px 18px;border-radius:99px}.chips .on{background:var(--pr);border-color:var(--pr);color:var(--on)}
+.o{display:flex;gap:12px;border:1.5px solid var(--bd);padding:16px;margin:0 0 12px;border-radius:14px;cursor:pointer;font-weight:400}.o:has(input:checked){border-color:var(--pr);background:var(--pl)}.o span{display:block;color:var(--mu);font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--pl);color:var(--pr)}.tag.w{background:var(--al);color:#a86a00}.tag.g{background:var(--gl);color:var(--gn)}.tag.e{background:var(--el);color:var(--er)}
+@media (prefers-color-scheme:dark){.tag.w{color:var(--am)}}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--bd)}
+.sum{font:700 52px/1.05 var(--fd);color:var(--pr);text-align:center;margin:6px 0 20px}
+.card{font:600 25px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:linear-gradient(135deg,#6e2910,#b4532a 60%,#dc9230);color:#fff;padding:24px;border-radius:16px;text-align:center;word-break:break-all}
+.er{color:var(--er);margin-top:12px;font-weight:600}.hid{display:none!important}
+.oh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tl{display:flex;gap:6px;margin:16px 0 4px;flex-wrap:wrap}.tl i{font-style:normal;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--bg);color:var(--mu);border:1px solid var(--bd)}.tl i.d{background:var(--pl);color:var(--pr);border-color:transparent}
+.pg{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:10px 0 6px}.pg b{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--am));transition:.4s}
+.rc{max-width:280px;max-height:300px;border-radius:12px;border:1px solid var(--bd);margin-top:12px}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mdl{position:fixed;inset:0;background:rgba(40,20,8,.55);z-index:9;display:grid;place-items:center;padding:16px;overflow:auto}.mdl .bx{background:var(--cd);border-radius:24px;max-width:600px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:18px 0}@media(max-width:560px){.kv{grid-template-columns:1fr}}.kv div{border-bottom:1px dashed var(--bd);padding-bottom:8px}.kv small{display:block;color:var(--mu);font-size:12px}.kv b{font-weight:600}
+.ov{position:fixed;inset:0;background:#8d857b;overflow:auto;z-index:9;padding:18px}.bar{max-width:794px;margin:0 auto 14px;display:flex;gap:8px;flex-wrap:wrap}
+.paper{max-width:794px;margin:0 auto;background:#fff;color:#111;padding:72px 76px;font:14pt/1.35 "Times New Roman",Times,"Liberation Serif",serif;text-align:justify;box-shadow:0 8px 40px rgba(0,0,0,.3)}@media(max-width:700px){.paper{padding:28px 20px;font-size:12pt}}
+.paper h1{font:700 14pt "Times New Roman",Times,serif;text-align:center;margin:0 0 12px}.paper h2{font:400 14pt "Times New Roman",Times,serif;text-align:left;margin:16px 0 6px}.paper p{margin:0 0 8px}.paper .ra{text-align:right}.paper .fm2{text-align:center;font-style:italic;margin:10px 0}.paper table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:11pt}.paper td,.paper th{border:1px solid #333;padding:4px 7px;text-align:left}.paper th{background:#eee}
+.cv{max-width:794px;margin:0 auto;background:#fff;padding:14px;text-align:center}.cv img{max-width:100%}
+@media print{body>*:not(.ov){display:none!important}.ov{position:static;background:none;padding:0}.bar{display:none}.paper,.cv{box-shadow:none;max-width:none}}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.pb{background:var(--al);border:1px solid var(--am);border-radius:14px;padding:14px 16px;margin-top:14px}.pb b{color:#a86a00}
+.ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin:0;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--pr)}
+.tb2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.gc{display:flex;gap:8px;flex-wrap:wrap}.gc .b{padding:8px 16px;border-radius:99px;font-size:13px}.gc .on{background:var(--pr);border-color:var(--pr);color:var(--on)}
+.vr{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--bd)}@media(max-width:800px){.vr{grid-template-columns:1fr 1fr}.vr>div:first-child{grid-column:1/3}}
+.vr input[type=number],.vr input[type=text]{padding:8px 10px}
+details{border:1.5px solid var(--bd);border-radius:14px;padding:4px 16px;margin-bottom:10px;background:var(--cd)}summary{cursor:pointer;font-weight:600;padding:12px 0}details p{margin:0 0 14px;color:var(--mu)}
+.wl{margin:10px 0;padding:0;list-style:none}.wl li{padding:8px 12px;border-radius:10px;margin:6px 0;background:var(--al)}.okl{background:var(--gl)!important;color:var(--gn)}
+html,body{overflow-x:hidden}input,textarea,select{font-size:16px}.paper table{display:block;overflow-x:auto}
+@media(max-width:640px){
+body{font-size:14.5px}.top{padding:12px 14px;gap:8px}.wm{font-size:20px}.wm svg{width:28px;height:28px}
+.nv{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:2px;padding-bottom:2px}.nv button{white-space:nowrap;padding:7px 12px}
+main{padding:4px 14px 60px}.cd{padding:16px;border-radius:16px;margin-bottom:14px}
+.hl h1{font-size:32px}.hl p{font-size:15px}.hl svg{width:56px;height:56px}
+.au{border-radius:18px}.br{padding:22px 20px}.br h1{font-size:22px}.br ul{display:none}.br .lg b{font-size:26px}.br .lg svg{width:48px;height:48px}.fm{padding:20px 18px}
+.ft{flex-direction:column-reverse}.ft .b{width:100%}
+.stp span{font-size:12px}.stp u{display:none}.stp{gap:6px}
+.sum{font-size:36px}.card{font-size:18px;padding:16px;letter-spacing:.04em}
+.b{padding:12px 16px}.ac .b{flex:1 1 auto}.ac input[type=text]{width:100%!important}
+.oh{flex-direction:column}.oh>div:last-child{text-align:left!important;width:100%}
+.gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.gc .b{white-space:nowrap}
+.bd{height:300px}.bi{padding:11px 12px;flex-direction:column;align-items:flex-start;gap:6px}.br2{text-align:left}
+.tb2{flex-direction:column;align-items:flex-start}
+.mdl{padding:10px}.mdl .bx{padding:18px;border-radius:18px}.ov{padding:8px}.bar{gap:6px}
+.paper{padding:22px 16px;font-size:12pt}.rc{max-width:100%}details{padding:2px 12px}.tl i{font-size:11px;padding:3px 8px}
+}
+</style></style></head><body>
+<div class="top"><div class="wm"><span id="lg0"></span>Maqolachi</div><div class="nv" id="nv"></div></div>
+<main id="main"></main><input type="file" id="cf" accept="image/*,application/pdf" class="hid"><input type="file" id="rr" accept="image/*" class="hid">
+<script>
+const PUB=false,PUBFEE=10000,WRITE=25000,CHECK=10000,CARD="9860 1701 0972 8304",TG="Rozimboyevich",PH="+998 88 525 12 13",ADM="11338c47f31a48ab266294c3fe121d091dd45a6cd5f04e5446d8517c669e9c69";
+const STG=["Chek tekshirilmoqda","Maqola yozilmoqda","Maqola tayyor","Nashrga yuborishga tayyor","Nashrga yuborildi","Nashr etildi"];
+const stg=(o,i)=>{i=i==null?o.stage:i;return o.mode==="own"&&i===1?"Xatolar tuzatilmoqda":o.mode==="own"&&i===2?"Tuzatilgan maqola tayyor":STG[i]};
+const STEPS=["Reja va manbalar","Kirish","Adabiyotlar tahlili","Metodologiya","Natijalar va muhokama","Xulosa va takliflar","Annotatsiyalar"];
+const J="Jurnal",K="Konferensiya",loc="Mahalliy",intl="Xalqaro",OAK="OAK roʻyxati",GS="Google Scholar, DOI",TP="Toʻplamda nashr";
+// Namuna maʼlumot: [nomi,turi,doirasi,narx,qabul muddati,impact factor,indekslash,izoh,nashr/oʻtkazilish sanasi,joyi,tillar]
+const CAT={
+"Iqtisodiyot":[["Iqtisodiyot va innovatsion texnologiyalar",J,loc,90000,"2026-12-20","—",OAK,"Ilmiy-amaliy jurnal","2027-yil 1-son","Toshkent","Oʻzbek, Rus, Ingliz"],["Moliya va bank ishi",J,loc,80000,"2027-01-15","—",OAK,"Moliya yoʻnalishi","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["International Journal of Economics and Digital Finance",J,intl,220000,"2027-02-10","0.8",GS,"Onlayn nashr","2027-yil 2-son","Onlayn","Ingliz"],["Raqamli iqtisodiyot: muammolar va yechimlar",K,loc,60000,"2027-01-28","—",TP,"Respublika konferensiyasi","2027-02-20","Samarqand","Oʻzbek, Rus"]],
+"Tibbiyot":[["Tibbiyot va sogʻliqni saqlash axborotnomasi",J,loc,100000,"2026-12-25","—",OAK,"Ilmiy jurnal","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Klinik tibbiyot yangiliklari",J,loc,85000,"2027-01-20","—",OAK,"Klinik tadqiqotlar","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Global Health and Medical Research Journal",J,intl,250000,"2027-02-25","1.1",GS,"Onlayn nashr","2027-yil 2-son","Onlayn","Ingliz"],["Yosh olimlar tibbiyot konferensiyasi",K,loc,55000,"2027-02-05","—",TP,"Yosh olimlar uchun","2027-03-12","Buxoro","Oʻzbek, Rus"]],
+"Huquq":[["Huquq va jamiyat",J,loc,75000,"2026-12-30","—",OAK,"Huquqiy tadqiqotlar","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Qonunchilik tahlili",J,loc,70000,"2027-02-08","—",OAK,"Qonunchilik sharhlari","2027-yil 2-son","Toshkent","Oʻzbek"],["International Law and Legal Reforms Review",J,intl,200000,"2027-03-10","0.6",GS,"Onlayn nashr","2027-yil 2-son","Onlayn","Ingliz"],["Huquqiy islohotlar: nazariya va amaliyot",K,loc,50000,"2027-01-22","—",TP,"Respublika konferensiyasi","2027-02-27","Toshkent","Oʻzbek, Rus"]],
+"Pedagogika":[["Zamonaviy taʼlim",J,loc,70000,"2027-01-10","—",OAK,"Taʼlim tadqiqotlari","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Pedagogika va psixologiya masalalari",J,loc,65000,"2027-02-15","—",OAK,"Pedagogik tadqiqotlar","2027-yil 2-son","Namangan","Oʻzbek"],["Journal of Education and Pedagogical Innovation",J,intl,190000,"2027-03-20","0.7",GS,"Onlayn nashr","2027-yil 2-son","Onlayn","Ingliz"],["Raqamli taʼlim texnologiyalari konferensiyasi",K,intl,210000,"2027-02-18","—","DOI, toʻplam","Xalqaro konferensiya","2027-03-26","Onlayn","Ingliz, Rus"]],
+"Texnika va IT":[["Axborot texnologiyalari muammolari",J,loc,90000,"2027-01-18","—",OAK,"IT yoʻnalishi","2027-yil 1-son","Toshkent","Oʻzbek, Rus, Ingliz"],["Muhandislik va innovatsiyalar",J,loc,85000,"2027-03-01","—",OAK,"Muhandislik tadqiqotlari","2027-yil 2-son","Toshkent","Oʻzbek, Rus"],["International Journal of Computing and Intelligent Systems",J,intl,280000,"2027-04-05","1.4",GS,"Onlayn nashr","2027-yil 3-son","Onlayn","Ingliz"],["Sunʼiy intellekt va raqamli texnologiyalar konferensiyasi",K,intl,300000,"2027-03-08","—","DOI, toʻplam","Xalqaro konferensiya","2027-04-16","Toshkent / onlayn","Ingliz, Rus"]],
+"Qishloq xoʻjaligi":[["Agrar iqtisodiyot va fan",J,loc,75000,"2027-01-25","—",OAK,"Agrar tadqiqotlar","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Qishloq xoʻjaligida innovatsiyalar",J,loc,70000,"2027-03-05","—",OAK,"Amaliy tadqiqotlar","2027-yil 2-son","Samarqand","Oʻzbek"],["Sustainable Agriculture and Food Systems Journal",J,intl,210000,"2027-04-12","0.9",GS,"Onlayn nashr","2027-yil 3-son","Onlayn","Ingliz"],["Agrosanoat rivojlanishi: tajriba va istiqbollar",K,loc,55000,"2027-02-22","—",TP,"Respublika konferensiyasi","2027-03-30","Andijon","Oʻzbek, Rus"]],
+"Filologiya":[["Til va adabiyot tadqiqotlari",J,loc,70000,"2027-01-12","—",OAK,"Filologik tadqiqotlar","2027-yil 1-son","Toshkent","Oʻzbek, Rus"],["Filologiya masalalari",J,loc,65000,"2027-02-28","—",OAK,"Tilshunoslik va adabiyot","2027-yil 2-son","Samarqand","Oʻzbek"],["International Journal of Linguistics and Literary Studies",J,intl,190000,"2027-03-30","0.5",GS,"Onlayn nashr","2027-yil 3-son","Onlayn","Ingliz"],["Tilshunoslik va tarjima: yosh olimlar konferensiyasi",K,loc,50000,"2027-04-08","—",TP,"Yosh olimlar uchun","2027-05-14","Samarqand","Oʻzbek, Rus"]],
+"Hamkor nashrlar":[
+["TADQIQOTLAR.UZ jahon ilmiy-metodik jurnali",J,loc,null,"","—","—","Aniq, tabiiy, texnika, pedagogik, ijtimoiy-gumanitar, falsafa, filologiya, iqtisodiy fanlar","Doimiy qabul","Onlayn (OJS)","Oʻzbek, Rus, Ingliz","https://tadqiqotlar.uz/new"],
+["Taʼlimning zamonaviy transformatsiyasi (onlayn konferensiya)",K,loc,null,"","—","—","Aniq va tabiiy, pedagogika, ijtimoiy-gumanitar, texnika, tibbiyot fanlari","Doimiy qabul","Onlayn","Oʻzbek, Rus","https://tadqiqotlar.uz/02"],
+["Yangi Oʻzbekiston taraqqiyotida tadqiqotlarning oʻrni (onlayn konferensiya)",K,loc,null,"","—","—","Aniq va tabiiy, pedagogika, ijtimoiy-gumanitar, texnika, tibbiyot fanlari","Doimiy qabul","Onlayn","Oʻzbek, Rus","https://tadqiqotlar.uz/03"],
+["Taʼlimda raqamli texnologiyalarni tadbiq etish tendensiyalari (konferensiya)",K,loc,null,"","—","—","Oʻqituvchilar, tadqiqotchilar, magistrlar va talabalar maqolalari","Doimiy qabul","Onlayn","Oʻzbek, Rus","https://tadqiqotlar.uz/conf"],
+["International Journal of Artificial Intelligence (ISSN 2692-515X)",J,intl,null,"","—","ISSN 2692-515X","Sayt maʼlumoti: APC $650, har oyning 25-sanasigacha qabul, oylik nashr","Oylik son","Onlayn","Ingliz","https://www.academicpublishers.org/journals/index.php/ijai"],
+["ECS Conference",K,loc,null,"","—","—","Hamkor konferensiya; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Oʻzbek, Rus","http://ecsconf.com/index.php/index/ru"],
+["Web-journal",J,loc,null,"","—","—","Hamkor jurnal; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Oʻzbek, Rus","https://web-journal.ru"],
+["New Journal",J,loc,null,"","—","—","Hamkor jurnal; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Oʻzbek, Rus, Ingliz","https://newjournal.org"],
+["Scientific Journal (scientific-jl.com)",J,loc,null,"","—","—","Hamkor jurnal; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Oʻzbek, Rus, Ingliz","https://scientific-jl.com"],
+["WSR Journal",J,intl,null,"","—","—","Hamkor jurnal; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Ingliz","https://wsrjournal.com"],
+["Pedagoglar jurnali",J,loc,null,"","—","—","Pedagogika yoʻnalishi; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Oʻzbek, Rus","http://pedagoglar.org/index.php/01/issue/view/21"],
+["Journal of Advanced Linguistic Studies",J,intl,null,"","—","—","Tilshunoslik; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Ingliz","http://bahripublications.co.in/index.php/journal-of-advanced-linguistic-studies"],
+["Jurnal (ISSN 2770-2340)",J,intl,null,"","—","ISSN 2770-2340","Hamkor jurnal; shartlari admin tomonidan toʻldiriladi","Doimiy qabul","Onlayn","Ingliz","https://journalseeker.researchbib.com/view/issn/2770-2340"]]};
+const BASE=JSON.parse(JSON.stringify(CAT));let ALL=[],OV={};
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)+"-"+n.length;
+function build(){
+  Object.entries(CAT).forEach(([f,a])=>a.forEach((v,j)=>{const b=BASE[f][j],o=OV[slug(b[0])]||{};v[3]=o.price?+o.price:b[3];v[4]=o.dl!=null&&o.dl!==""?o.dl:b[4];v[12]=!!o.hide}));
+  ALL=Object.entries(CAT).flatMap(([f,a])=>a.map((v,j)=>[f,...v,j]).filter(x=>x[4]&&!x[13])).sort((a,b)=>(a[5]||"9")<(b[5]||"9")?-1:1)}
+build();
+const LOGO=z=>`<svg width="${z}" height="${z}" viewBox="0 0 48 48" aria-label="Maqolachi"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaa63f"/><stop offset="1" stop-color="#b4532a"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgG)"/><path d="M12 8h15l8 8v23a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z" fill="#fff8ec"/><path d="M27 8v8h8z" fill="#f2d8b0"/><path d="M15 22h13M15 27h10M15 32h7" stroke="#c0653a" stroke-width="2.2" stroke-linecap="round"/><path d="M41 15l4 4-15 16-6 2 2-6z" fill="#3b2415"/><path d="M26 31l-2 6 6-2z" fill="#eaa63f"/></svg>`;
+const HD={uz:["KIRISH","ADABIYOTLAR TAHLILI","TADQIQOT METODOLOGIYASI","NATIJALAR VA MUHOKAMA","XULOSA VA TAKLIFLAR","FOYDALANILGAN ADABIYOTLAR"],ru:["ВВЕДЕНИЕ","ОБЗОР ЛИТЕРАТУРЫ","МЕТОДОЛОГИЯ ИССЛЕДОВАНИЯ","РЕЗУЛЬТАТЫ И ОБСУЖДЕНИЕ","ВЫВОДЫ И ПРЕДЛОЖЕНИЯ","СПИСОК ЛИТЕРАТУРЫ"],en:["INTRODUCTION","LITERATURE REVIEW","RESEARCH METHODOLOGY","RESULTS AND DISCUSSION","CONCLUSION AND RECOMMENDATIONS","REFERENCES"]};
+const LG={"Oʻzbek":"uz","Rus":"ru","Ingliz":"en"},LN={uz:"oʻzbek tilida (lotin yozuvi)",ru:"rus tilida",en:"ingliz tilida"};
+let db=null,admin=false,orders=[],run=new Set(),fail={},S={user:null,view:"auth",mode:null,f:{},field:null,venue:null,err:"",tab:"reg",done:null,rc:null,ready:false};
+const $=s=>document.querySelector(s),E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=n=>Number(n).toLocaleString("ru-RU")+" soʻm",D=t=>new Date(t).toLocaleDateString("ru-RU");
+const key=e=>e.toLowerCase().replace(/[^a-z0-9@._-]/g,"_"),last=o=>o.venue?5:2;
+const IC={pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',ck:'<path d="M20 6L9 17l-5-5"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+async function hash(p,e){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(e+"|"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function adminSubs(){if(subs||!db||!admin)return;subs=true;
+  db.collection("accounts").onSnapshot(s=>{accs=s.docs.map(d=>{const x=d.data();return{email:x.email,provider:x.provider,at:x.at,last:x.last,n:x.n||0}});if(S.view==="stat")render()},()=>{});
+  db.collection("suggestions").onSnapshot(s=>{sugg=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);if(["sug","admin","stat"].includes(S.view)&&!document.activeElement.matches("input,textarea"))render()},()=>{})}
+async function init(){$("#lg0").innerHTML=LOGO(34);$("#cf").onchange=certUp;$("#rr").onchange=rrUp;
+  
+  try{db=await claude.use("db")}catch(e){}
+  try{const s=localStorage.getItem("mq3");if(s){S.user=JSON.parse(s);admin=!!S.user.admin;S.view=admin?"admin":"home"}}catch(e){}
+  adminSubs();
+  if(db)db.collection("venues").onSnapshot(s=>{OV={};s.docs.forEach(d=>OV[d.id]=d.data());build();if(["home","field","pick","ven"].includes(S.view)&&!document.activeElement.matches("input,textarea"))render()},()=>{});
+  if(db)db.collection("orders").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);if(["orders","admin"].includes(S.view)&&!document.activeElement.matches("textarea,input"))render();resume()},()=>{});
+  render();
+}
+function setU(u){S.user=u;try{localStorage.setItem("mq3",JSON.stringify(u))}catch(e){}S.view=u.admin?"admin":"home";S.err="";adminSubs();render();resume()}
+function out(){S.user=null;admin=false;try{localStorage.removeItem("mq3")}catch(e){}S.view="auth";render()}
+function render(){
+  const T=S.user?(admin?[["admin","Boshqaruv"],["home","Yangi buyurtma"],["stat","Statistika"],["sug","Takliflar"+(sugg.filter(x=>!x.read).length?" ("+sugg.filter(x=>!x.read).length+")":"")]]:[["home","Bosh sahifa"],["orders","Buyurtmalarim"],["help","Yordam"]]):[];
+  $("#nv").innerHTML=T.map(t=>`<button data-v="${t[0]}" class="${S.view===t[0]||(t[0]==="home"&&["form","field","rev","pay"].includes(S.view))||(t[0]==="orders"&&S.view==="pick")?"on":""}">${t[1]}</button>`).join("")+(S.user?`<div class="me"><div class="av">${E(S.user.email[0].toUpperCase())}</div><button id="lo">Chiqish</button></div>`:"");
+  $("#nv").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;S.err="";render()});
+  if($("#lo"))$("#lo").onclick=out;
+  $("#main").innerHTML=({auth:vAuth,home:vHome,form:vForm,field:vField,rev:vRev,pay:vPay,pick:vPick,help:vHelp,stat:vStat,sug:vSug,orders:()=>vOrders(false),admin:()=>vOrders(true)})[S.view]();
+  bind();
+}
+function vAuth(){const t=S.tab,r=t==="reg";
+  return `<div class="au"><div class="br"><div class="lg">${LOGO(64)}<b>Maqolachi</b></div><h1>Mavzudan nashrgacha — hammasi bir joyda</h1><p>Mavzuni yozing, qolganini tizim bajaradi.</p><ul><li>${ic("ck",20)}<div><b>Maqola tayyorlanadi</b><br>Annotatsiya uch tilda, jadvallar va formulalar bilan</div></li><li>${ic("ck",20)}<div><b>Chek avtomatik tekshiriladi</b><br>Toʻlov tasdiqlangach yozish boshlanadi</div></li><li>${ic("ck",20)}<div><b>Nashr</b><br>Hamkor jurnal va konferensiyalarda nashr</div></li></ul></div>
+  <div class="fm"><div class="fl">${LOGO(40)}Maqolachi</div>
+  ${t==="adm"?`<div class="mu" style="margin-top:6px">Administrator kirishi</div><label>Login</label><input type="text" id="alg" autocomplete="off"><label>Parol</label><input type="password" id="apw"><div class="er">${E(S.err)}</div><button class="b p f" id="al" style="margin-top:18px">Kirish</button><button class="b f" data-t="in" style="margin-top:10px">Orqaga</button>`
+  :`<div class="seg"><button data-t="reg" class="${r?"on":""}">Roʻyxatdan oʻtish</button><button data-t="in" class="${!r?"on":""}">Kirish</button></div>
+  ${r?`<button class="b f" data-p="Google" style="margin-top:16px">Google orqali davom etish</button><button class="b f" data-p="Apple" style="margin-top:10px">Apple orqali davom etish</button>${S.prov?`<div class="mu" style="margin:18px 0 0">${S.prov} hisobi uchun maʼlumotlar</div><label>Gmail / email</label><input type="email" id="re"><label>Parol (kamida 6 belgi)</label><input type="password" id="rp"><label>Parolni takrorlang</label><input type="password" id="rq"><div class="er">${E(S.err)}</div><button class="b p f" id="rg" style="margin-top:18px">Roʻyxatdan oʻtish</button>`:""}`
+  :`<div class="mu" style="margin-top:16px">Mavjud hisobingizga kiring</div><label>Gmail</label><input type="email" id="le"><label>Parol</label><input type="password" id="lp"><div class="er">${E(S.err)}</div><button class="b p f" id="lg" style="margin-top:18px">Kirish</button>`}
+  <div class="c" style="margin-top:18px"><a href="#" data-t="adm" style="font-size:12px;color:var(--mu)">Administrator</a></div>`}</div></div>`}
+function vHome(){
+  const f=S.bf||"all",now=Date.now();let bd="";
+  if(PUB){
+    const Lr=ALL.map((a,i)=>({a,i})).filter(({a})=>(!a[5]||new Date(a[5])>=now)&&(f==="all"||a[2]===f||a[3]===f));
+    const rows=Lr.map(({a,i})=>{const d=a[5]?Math.ceil((new Date(a[5])-now)/864e5)+" kun qoldi":"Doimiy qabul";return `<div class="bi ${a[2]===J?"":"k"}" data-i="${i}"><div class="bm"><div><span class="tag ${a[2]===J?"":"w"}">${E(a[2])}</span> <span class="tag ${a[3]===intl?"g":""}">${E(a[3])}</span></div><b>${E(a[1])}</b><small>${E(a[0])} · ${E(a[10])}</small></div><div class="br2"><b>${M(a[4])}</b><small>${d}</small></div></div>`}).join("");
+    const chips=[["all","Barchasi"],[J,"Jurnallar"],[K,"Konferensiyalar"],[intl,"Xalqaro"]].map(c=>`<button class="b ${f===c[0]?"on":""}" data-bf="${c[0]}">${c[1]}</button>`).join("");
+    bd=`<div class="cd"><div class="bh"><h3>Yaqin muddatlar va nashr narxlari</h3><div class="chips sm">${chips}</div></div><div class="bd"><div class="mq" style="animation-duration:${Math.max(Lr.length,8)*6}s">${rows}${rows}</div></div></div>`}
+  const cW=`<div class="sv"><div class="ic">${ic("pen")}</div><h3>Maqola yozdirish</h3><div class="pc">${M(WRITE)}</div><ul class="mu"><li>Mavzu boʻyicha tayyor ilmiy maqola</li><li>Uch tilda annotatsiya</li></ul><button class="b p" data-m="write">Maqola yozdirish</button></div>`;
+  const cF=`<div class="sv"><div class="ic">${ic("ck")}</div><h3>Maqola xatolarini tuzatish</h3><div class="pc">${M(CHECK)}</div><ul class="mu"><li>Ustoz kamchilik topgan maqolani yuklang</li><li>Xatolar tuzatilib qaytariladi</li></ul><button class="b p" data-m="own">Xatolarni tuzatdirish</button></div>`;
+  const cP=PUB?`<div class="sv hl2"><div class="ic">${ic("send")}</div><h3>Yozdirish va nashrga berdirish</h3><div class="pc">${M(WRITE)} + nashr</div><ul class="mu"><li>Maqola + jurnal yoki konferensiya</li></ul><button class="b a" data-m="pub">Yozdirish va nashrga berdirish</button></div><div class="sv"><div class="ic">${ic("send")}</div><h3>Faqat nashr qilish</h3><div class="pc">Nashr narxi + ${M(PUBFEE)}</div><ul class="mu"><li>Tayyor maqolangizni nashrga beramiz</li></ul><button class="b p" data-m="pubonly">Faqat nashr qilish</button></div>`
+    :`<div class="sv" style="opacity:.85"><div class="ic">${ic("send")}</div><h3>Nashr xizmatlari</h3><div class="pc">Tez orada</div><ul class="mu"><li>Jurnal va konferensiyalarda nashr</li><li>Xizmat biroz kechikadi</li></ul><button class="b" disabled>Tez orada ishga tushadi</button></div>`;
+  return `<div class="hero"><div class="hl">${LOGO(76)}<div><h1>Maqolachi</h1><p>Ilmiy maqolangizni biz tayyorlaymiz</p></div></div><p class="mu">Mavzuni yuboring yoki maqolangizni yuklang, chekni joylang — qolganini tizim bajaradi.</p></div>${bd}<div class="${PUB?"g2":"g3"}">${cW}${cF}${cP}</div>`}
+function info(i){
+  const a=ALL[i],d=a[5]?Math.ceil((new Date(a[5])-Date.now())/864e5):0,jr=a[2]===J,v=document.createElement("div");v.className="mdl";
+  const kv=[["Qabul muddati",a[5]?`${a[5]} (${d} kun qoldi)`:"Doimiy qabul"],[jr?"Nashr soni":"Oʻtkazilish sanasi",a[9]],["Joyi / shakli",a[10]],["Tillar",a[11]],["Impact factor",a[6]],["Indekslash",a[7]],["Koʻrib chiqish",jr?"5–7 ish kuni":"3–5 ish kuni"],["Maqola hajmi",jr?"5–12 bet":"3–8 bet"],["Nashr shakli",jr?"Jurnal soni, raqamli nusxa":"Konferensiya toʻplami"],["Soha",a[0]]];
+  v.innerHTML=`<div class="bx"><span class="tag ${jr?"":"w"}">${E(a[2])}</span> <span class="tag ${a[3]===intl?"g":""}">${E(a[3])}</span><h2 style="margin:12px 0 4px">${E(a[1])}</h2><div class="mu">${E(a[8])}</div>${a[12]?`<div style="margin-top:6px"><a href="${E(a[12])}" target="_blank" rel="noopener">Nashr sayti</a></div>`:""}<div class="sum" style="text-align:left;font-size:36px;margin:14px 0 0">${M(a[4])}</div><div class="mu" style="font-size:13px">Nashr narxi (maqola yozish alohida: ${M(WRITE)})</div><div class="kv">${kv.map(x=>`<div><small>${x[0]}</small><b>${E(x[1])}</b></div>`).join("")}</div><div class="mu" style="font-size:12px">Namuna maʼlumot — haqiqiy nashr shartlari bilan almashtiriladi.</div><div class="ft"><button class="b" id="x1">Yopish</button><button class="b p" id="x2">Shu nashrga maqola yozdirish</button></div></div>`;
+  document.body.appendChild(v);v.onclick=e=>{if(e.target===v)v.remove()};v.querySelector("#x1").onclick=()=>v.remove();
+  v.querySelector("#x2").onclick=()=>{S.mode="pub";S.f={lang:"Oʻzbek"};S.field=a[0];S.venue=a[14];S.err="";S.view="form";v.remove();render()};
+}
+let accs=[],sugg=[],subs=false;
+const PB=()=>S.mode==="pub"||S.mode==="pubonly",svc=()=>({own:"Maqola xatolarini tuzatish",pubonly:"Faqat nashr qilish",pub:"Yozish + nashr",write:"Maqola yozish"})[S.mode];
+const stp=n=>{const m=S.mode,L=m==="pub"?["Maʼlumotlar","Soha va nashr","Tekshirish","Toʻlov"]:m==="pubonly"?["Maqola va maʼlumotlar","Soha va nashr","Tekshirish","Toʻlov"]:m==="own"?["Maqola va maʼlumotlar","Tekshirish","Toʻlov"]:["Maʼlumotlar","Tekshirish","Toʻlov"];return `<div class="stp">${L.map((t,i)=>`<span class="${i<=n?"on":""}"><i>${i+1}</i>${t}</span>${i<L.length-1?"<u></u>":""}`).join("")}</div>`};
+function vForm(){const f=S.f,m=S.mode,fl=m==="own"||m==="pubonly";
+  const T={write:"Maqola yozdirish",pub:"Maqola yozdirish va nashrga berdirish",own:"Maqola xatolarini tuzatish",pubonly:"Faqat nashr qilish"}[m];
+  const note=m==="own"?`Ustoz kamchilik topgan maqolangizni yuklang. Xatolar tuzatilib qaytariladi (${M(CHECK)}).`:m==="pubonly"?`Tayyor maqolangizni yuklang, soʻng nashrni tanlaysiz. Xizmat haqi: nashr narxi + ${M(PUBFEE)}.`:"";
+  return `${stp(0)}<div class="cd"><h2>${T}</h2>${note?`<div class="mu">${note}</div>`:""}
+  ${fl?`<label>Maqola fayli (.docx yoki .txt)</label><input type="file" id="sf" accept=".docx,.txt,.md"><div class="mu" id="sfn" style="font-size:13px;margin-top:6px">${E(S.fname||"")}</div>`:""}
+  ${m==="own"?`<label>Ustozning izohlari (agar bor boʻlsa)</label><textarea id="rm" placeholder="Ustoz aytgan kamchiliklarni shu yerga yozing">${E(f.rem)}</textarea>`:""}
+  <label>${fl?"Maqola mavzusi (sarlavhasi)":"Maqola mavzusi"}</label><textarea id="tp">${E(f.topic)}</textarea><label>Muallif universiteti (toʻliq nomi)</label><input type="text" id="un" value="${E(f.univ)}">
+  <label>Kafedrasi yoki fakulteti</label><input type="text" id="dp" value="${E(f.dept)}"><label>Muallifning toʻliq ism-familiyasi va otasining ismi</label><input type="text" id="fi" value="${E(f.fio)}">
+  <label>Guruh (talaba boʻlsa, ixtiyoriy)</label><input type="text" id="gr" placeholder="Masalan: BI-324" value="${E(f.grp)}">
+  <label>Ilmiy rahbar F.I.Sh. (ixtiyoriy)</label><input type="text" id="sp" value="${E(f.sup)}">
+  <label>Ilmiy rahbar lavozimi (ixtiyoriy)</label><input type="text" id="sq" placeholder="Masalan: Bank ishi kafedrasi oʻqituvchisi" value="${E(f.supPos)}">
+  <label>Maqola tili</label><select id="lg2">${Object.keys(LG).map(l=>`<option ${f.lang===l?"selected":""}>${l}</option>`).join("")}</select>
+  <div class="er">${E(S.err)}</div><div class="ft"><button class="b" id="hm">Bekor qilish</button><button class="b p" id="nx">Davom etish</button></div></div>`}
+function vField(){
+  const fl=Object.keys(CAT).filter(k=>CAT[k].some(v=>v[3]&&!v[12])),L=S.field?CAT[S.field].map((v,i)=>({v,i})).filter(x=>x.v[3]&&!x.v[12]):[];
+  return `${stp(1)}<div class="cd"><h2>Maqola sohasini tanlang</h2><div class="chips">${fl.map(k=>`<button class="b ${S.field===k?"on":""}" data-fl="${E(k)}">${E(k)}</button>`).join("")}</div></div>
+  ${S.field?`<div class="cd"><h2 style="margin-bottom:16px">${E(S.field)} — tavsiya etilgan nashrlar</h2>${L.map(({v,i})=>`<label class="o"><input type="radio" name="vn" value="${i}" ${S.venue===i?"checked":""}><div><b>${E(v[0])}</b> <span class="tag">${E(v[1])}</span> <span class="tag ${v[2]==="Xalqaro"?"g":"w"}">${E(v[2])}</span><span>Narxi: <b>${M(v[3])}</b> · Qabul muddati: ${E(v[4]||"doimiy")} · Impact factor: ${E(v[5])}</span><span>Indekslash: ${E(v[6])} · ${E(v[7])}</span>${v[11]?`<span><a href="${E(v[11])}" target="_blank" rel="noopener">Nashr sayti</a></span>`:""}</div></label>`).join("")||'<div class="mu">Bu boʻlimda hozircha nashr yoʻq</div>'}</div>`:""}
+  <div class="er">${E(S.err)}</div><div class="ft"><button class="b" id="bk">Orqaga</button><button class="b p" id="go">Davom etish</button></div>`}
+const venue=()=>PB()&&S.field!=null&&S.venue!=null?CAT[S.field][S.venue]:null,total=()=>S.mode==="own"?CHECK:S.mode==="pubonly"?(venue()?venue()[3]:0)+PUBFEE:WRITE+(venue()?venue()[3]:0);
+function vRev(){
+  const f=S.f,v=venue(),own=S.mode==="own"||S.mode==="pubonly",w=[];
+  if(f.topic.length<15)w.push("Maqola mavzusi juda qisqa — aniqroq yozing.");
+  if(f.fio.split(/\s+/).filter(Boolean).length<3)w.push("Ism-familiya va otasining ismini toʻliq (3 ta soʻz) yozing.");
+  if(f.univ.length<12||/^[A-ZА-Я0-9\s.-]{2,10}$/.test(f.univ))w.push("Universitet nomini qisqartirmasdan toʻliq yozing.");
+  if(f.sup&&!f.supPos)w.push("Ilmiy rahbar lavozimi yozilmagan.");
+  const rows=[["Xizmat",svc()],["Mavzu",f.topic],["Universitet",f.univ],["Kafedra / fakultet",f.dept],["Muallif",f.fio],...(f.grp?[["Guruh",f.grp]]:[]),...(f.sup?[["Ilmiy rahbar",f.sup+(f.supPos?", "+f.supPos:"")]]:[]),["Til",f.lang],...(f.rem?[["Ustoz izohlari",f.rem]]:[]),...(own?[["Fayl",S.fname||""]]:[]),...(v?[["Nashr",v[0]+" — "+M(v[3])]]:[]),["Umumiy narx",M(total())]];
+  return `${stp(PB()?2:1)}<div class="cd"><h2>Buyurtmani tekshiring</h2><div class="mu">Toʻlovdan oldin hamma maʼlumot toʻgʻriligini koʻrib chiqing. Xato boʻlsa, ortga qaytib tahrirlang.</div>
+  <ul class="wl">${w.length?w.map(x=>`<li>⚠ ${E(x)}</li>`).join(""):'<li class="okl">✔ Aniq xatolik topilmadi</li>'}</ul>${rows.map(r=>`<div class="row"><span class="mu">${r[0]}</span><b style="text-align:right">${E(r[1])}</b></div>`).join("")}
+  <div class="ac"><button class="b s" id="ed">Maʼlumotlarni tahrirlash</button>${PB()?'<button class="b s" id="ev">Nashrni oʻzgartirish</button>':""}</div>
+  <div class="ft"><button class="b" id="bk">Orqaga</button><button class="b p" id="pg">Toʻlovga oʻtish</button></div></div>`}
+function vPay(){const v=venue();if(admin)return `${stp(PB()?3:2)}<div class="cd c"><h2>Administrator</h2><div class="mu" style="margin:8px 0 6px">Administrator sifatida buyurtma toʻlovsiz yaratiladi.</div><div class="sum">0 soʻm</div><div class="mu">Oddiy narx: ${M(total())}</div><div class="ft"><button class="b" id="bk">Orqaga</button><button class="b p" id="free">Buyurtmani yaratish</button></div></div>`;
+  return `${stp(PB()?3:2)}<div class="cd"><h2 class="c">Toʻlov</h2><div class="row" style="margin-top:14px"><span>${S.mode==="own"?"Xatolarni tuzatish":S.mode==="pubonly"?"Nashr xizmati":"Maqola yozish"}</span><b>${M(S.mode==="own"?CHECK:S.mode==="pubonly"?PUBFEE:WRITE)}</b></div>${v?`<div class="row"><span>Nashr: ${E(v[0])}</span><b>${M(v[3])}</b></div>`:""}
+  <div class="mu c" style="margin-top:22px">Umumiy narx</div><div class="sum">${M(total())}</div><div class="mu c" style="margin-bottom:10px">Shu kartaga oʻtkazing</div><div class="card">${CARD}</div>
+  <label>Toʻlov cheki rasmi</label><input type="file" id="rc" accept="image/*"><div id="pv"></div><div class="er">${E(S.err)}</div>
+  <div class="ft"><button class="b" id="bk">Orqaga</button><button class="b p" id="sd">Chek rasmini yuborish</button></div></div>`}
+function vPick(){
+  const o=orders.find(x=>x.id===S.pk);if(!o)return '<div class="cd">Buyurtma topilmadi</div>';
+  const f=S.pf||"all",fl=[...new Set(ALL.map(a=>a[0]))],L=ALL.map((a,i)=>({a,i})).filter(({a})=>f==="all"||a[2]===f||a[3]===f||a[0]===f);
+  const ch=[["all","Barchasi"],[J,"Jurnallar"],[K,"Konferensiyalar"],[intl,"Xalqaro"],...fl.map(x=>[x,x])].map(c=>`<button class="b ${f===c[0]?"on":""}" data-pf="${E(c[0])}">${E(c[1])}</button>`).join("");
+  return `<div class="cd"><h2>Nashrni tanlang</h2><div class="mu">Maqolangiz tekshirilib tuzatildi. Barcha mavjud jurnal va konferensiyalardan birini tanlang.</div><div class="chips sm">${ch}</div></div>
+  <div class="cd">${L.map(({a,i})=>`<label class="o"><input type="radio" name="pv" value="${i}" ${S.pv===i?"checked":""}><div><b>${E(a[1])}</b> <span class="tag ${a[2]===J?"":"w"}">${E(a[2])}</span> <span class="tag ${a[3]===intl?"g":""}">${E(a[3])}</span><span>${E(a[0])} · Narxi: <b>${M(a[4])}</b> · Muddat: ${E(a[5]||"doimiy qabul")} · Impact factor: ${E(a[6])}</span><span>Indekslash: ${E(a[7])} · ${E(a[8])}</span></div></label>`).join("")||'<div class="mu">Hozircha nashr yoʻq</div>'}
+  <div class="ft"><button class="b" id="bk">Orqaga</button><button class="b p" id="pgo" ${S.pv==null?"disabled":""}>Tanlash va toʻlovga oʻtish</button></div></div>`}
+function vHelp(){
+  const F=[["Chek rad etildi","Rad etish sababi buyurtma kartasida yoziladi: summa kam, karta boshqa, chek aniq emas yoki eski. Sababni tuzatib, «Yangi chek yuborish» tugmasi orqali toʻgʻri chekni qayta yuboring."],["Summani kam oʻtkazdim","Summa toʻgʻri kartaga oʻtgan boʻlsa, tizim qolgan summani koʻrsatadi. Shuncha miqdorni oʻtkazib, «Qolgan summa chekini yuborish» tugmasi bilan chekni yuboring."],["Chek uzoq tekshirilmoqda","Sahifani yopmang, bir necha daqiqa kuting. «Qayta urinish» tugmasi chiqsa, uni bosing. Chek aniq (summa va karta raqami koʻrinib turgan) boʻlishi kerak."],["Maqola yozilishi toʻxtab qoldi","Maqola 10 daqiqagacha yoziladi va sahifa ochiq turishi kerak. Toʻxtasa, «Buyurtmalarim»da «Qayta urinish»ni bosing, jarayon qolgan joyidan davom etadi."],["Boshqa kartaga yoki xato summa oʻtkazib yubordim","Pulni oʻzimiz koʻrib chiqamiz — pastdagi kontaktlar orqali chek bilan murojaat qiling."],["Maʼlumotlarni xato kiritdim","Toʻlovgacha «Tekshirish» bosqichida «Maʼlumotlarni tahrirlash» tugmasi bor. Toʻlovdan keyin xato topsangiz, murojaat qiling."],["Parolni unutdim","Hozircha parolni tiklash qoʻlda amalga oshiriladi — murojaat qiling."],["Nashr qachon chiqadi","Maqola tayyor boʻlgach nashrga yuboriladi. Jurnal yoki konferensiya muddatiga qarab nashr 1–2 oy ichida chiqadi; holat «Buyurtmalarim»da yangilanadi."]];
+  return `<h2 style="margin:6px 0 16px">Yordam</h2><div class="mu" style="margin-bottom:14px">Muammo chiqsa, avval quyidagi yechimlarni koʻring.</div>${F.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("")}
+  <div class="cd" style="margin-top:20px"><h3>Hal boʻlmasa, murojaat qiling</h3><div class="mu" style="margin:6px 0 14px">Buyurtma raqami va chek rasmini yuboring.</div><div class="ac"><a class="b p" href="https://t.me/${TG}" target="_blank" rel="noopener">Telegram: t.me/${TG}</a><a class="b" href="tel:${PH.replace(/\s/g,"")}">${PH}</a></div></div>
+  <div class="cd"><h3>Takliflar</h3><div class="mu" style="margin:6px 0 12px">Xizmatni yaxshilash boʻyicha fikringiz boʻlsa, yozing — taklif administratorga yetkaziladi.</div>${S.sgm?`<div class="okl wl" style="padding:10px 14px;border-radius:10px">${E(S.sgm)}</div>`:""}${S.sg?`<textarea id="sgt" placeholder="Taklifingizni yozing"></textarea><div class="ac"><button class="b p" id="sgs">Yuborish</button><button class="b" id="sgc">Bekor qilish</button></div>`:`<button class="b p" id="sgo">Takliflar</button>`}</div>`}
+const SVN={write:"Maqola yozish",pub:"Yozish + nashr",own:"Xatolarni tuzatish",pubonly:"Faqat nashr"};
+function bars(a,lb){const m=Math.max(1,...a);return `<div style="display:flex;align-items:flex-end;gap:4px;height:90px">${a.map((v,i)=>`<div title="${lb[i]}: ${v}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px"><small class="mu" style="font-size:10px">${v||""}</small><div style="width:100%;background:var(--pr);border-radius:4px 4px 0 0;height:${Math.max(2,v/m*60)}px;opacity:${v?1:.25}"></div></div>`).join("")}</div><div style="display:flex;gap:4px">${lb.map(x=>`<small class="mu" style="flex:1;text-align:center;font-size:9px">${x}</small>`).join("")}</div>`}
+function vStat(){
+  const A=accs,O=orders,now=Date.now(),D1=864e5,bx=(t,v,x)=>`<div class="cd" style="margin:0;padding:14px"><div class="mu" style="font-size:12px">${t}</div><div style="font:700 22px var(--fd)">${v}</div>${x?`<div class="mu" style="font-size:12px">${x}</div>`:""}</div>`;
+  const nw=d=>A.filter(a=>now-a.at<d*D1).length,act=A.filter(a=>a.last&&now-a.last<7*D1).length,bu=new Set(O.map(o=>o.email)).size,conv=A.length?Math.round(bu/A.length*100):0;
+  const paidL=O.filter(o=>o.paid>0),paid=O.reduce((x,o)=>x+(o.paid||0),0),pe={};
+  O.forEach(o=>{const q=pe[o.email]=pe[o.email]||{n:0,s:0};q.n++;q.s+=o.paid||0});
+  const top=Object.entries(pe).sort((a,b)=>b[1].s-a[1].s||b[1].n-a[1].n).slice(0,8);
+  const days=[...Array(14)].map((_,i)=>new Date(now-(13-i)*D1).toLocaleDateString("sv-SE")),dk=t=>new Date(t).toLocaleDateString("sv-SE");
+  const od=days.map(d=>O.filter(o=>dk(o.at)===d).length),ud=days.map(d=>A.filter(a=>dk(a.at)===d).length),lb=days.map(d=>d.slice(8));
+  const sv=Object.keys(SVN).map(k=>{const L=O.filter(o=>(o.mode||"write")===k);return `<tr><td>${SVN[k]}</td><td>${L.length}</td><td>${M(L.reduce((x,o)=>x+(o.paid||0),0))}</td></tr>`}).join("");
+  const rec=[...A].sort((a,b)=>b.at-a.at).slice(0,8);
+  return `<h2 style="margin:6px 0 14px">Statistika</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px">${bx("Foydalanuvchilar",A.length,`Google: ${A.filter(a=>a.provider==="Google").length} · Apple: ${A.filter(a=>a.provider==="Apple").length}`)}${bx("Bugun yangi",nw(1))}${bx("7 kunda yangi",nw(7))}${bx("30 kunda yangi",nw(30))}${bx("Faol (7 kun)",act)}${bx("Buyurtma bergan",bu,`Roʻyxatdan oʻtganlarning ${conv}%`)}${bx("Jami toʻlov",M(paid))}${bx("Oʻrtacha chek",M(paidL.length?Math.round(paid/paidL.length):0))}${bx("Rad etilgan chek",O.filter(o=>o.rej).length)}</div>
+  <div class="g2"><div class="cd"><h3>Roʻyxatdan oʻtish (14 kun)</h3>${bars(ud,lb)}</div><div class="cd"><h3>Buyurtmalar (14 kun)</h3>${bars(od,lb)}</div></div>
+  <div class="cd"><h3 style="margin-bottom:10px">Xizmatlar boʻyicha</h3><div class="tw"><table style="width:100%;border-collapse:collapse"><tr class="mu"><td>Xizmat</td><td>Buyurtma</td><td>Toʻlov</td></tr>${sv}</table></div></div>
+  <div class="g2"><div class="cd"><h3 style="margin-bottom:10px">Eng faol foydalanuvchilar</h3>${top.map(([e,q])=>`<div class="row"><span>${E(e)}</span><b>${q.n} ta · ${M(q.s)}</b></div>`).join("")||'<div class="mu">Maʼlumot yoʻq</div>'}</div>
+  <div class="cd"><h3 style="margin-bottom:10px">Soʻnggi roʻyxatdan oʻtganlar</h3>${rec.map(a=>`<div class="row"><span>${E(a.email)}</span><span class="mu">${E(a.provider||"")} · ${D(a.at)} · kirish: ${a.n||1}</span></div>`).join("")||'<div class="mu">Maʼlumot yoʻq</div>'}</div></div>`}
+function vSug(){return `<h2 style="margin:6px 0 14px">Takliflar</h2>${sugg.map(x=>`<div class="cd"><div class="oh"><div><b>${E(x.email)}</b> <span class="mu">· ${D(x.at)}</span></div>${x.read?"":'<span class="tag w">Yangi</span>'}</div><p style="white-space:pre-wrap;margin:10px 0 0">${E(x.text)}</p><div class="ac"><button class="b s" data-sg="rd" data-id="${x.id}">${x.read?"Oʻqilmagan deb belgilash":"Oʻqildi"}</button><button class="b dg s" data-sg="dl" data-id="${x.id}">Oʻchirish</button></div></div>`).join("")||'<div class="cd mu c">Hozircha takliflar yoʻq</div>'}`}
+const GK=["pay","wr","rd","sub","pub"],GA=["Toʻlovni kutayotgan","Yozilayotgan","Puli toʻlangan (tayyor)","Nashrga berilgan","Nashrdan chiqqan"],GST=["Toʻlov","Yozilmoqda","Tayyor","Nashrga berilgan","Nashr etilgan"];
+const gk=o=>o.stage===0?"pay":o.stage===1?"wr":o.stage<4?"rd":o.stage===4?"sub":"pub";
+const isAtt=o=>!!(o.rej||o.chk==="part"||fail[o.id]),ofl=(L,g)=>g==="all"?L:g==="att"?L.filter(isAtt):L.filter(o=>gk(o)===g);
+const stats=L=>{const bx=(t,v)=>`<div class="cd" style="margin:0;padding:14px"><div class="mu" style="font-size:12px">${t}</div><div style="font:700 22px var(--fd)">${v}</div></div>`;return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px">${bx("Jami buyurtma",L.length)}${bx("Jarayonda",L.filter(o=>o.stage<last(o)).length)}${bx("Diqqat talab qiladi",L.filter(isAtt).length)}${bx("Qabul qilingan toʻlov",M(L.reduce((x,o)=>x+(o.paid||0),0)))}</div>`};
+function vOrders(all){
+  S.sel=S.sel||{};
+  const L0=all?orders:orders.filter(o=>o.email===S.user.email),g=S.og||"all",L=ofl(L0,g),GL=all?GA:GST;
+  const sel=L0.filter(o=>S.sel[o.id]).map(o=>o.id);
+  const chips=`<button class="b ${g==="all"?"on":""}" data-og="all">Barchasi (${L0.length})</button>${all?`<button class="b ${g==="att"?"on":""}" data-og="att">Diqqat (${L0.filter(isAtt).length})</button>`:""}`+GK.map((k,i)=>`<button class="b ${g===k?"on":""}" data-og="${k}">${GL[i]} (${L0.filter(o=>gk(o)===k).length})</button>`).join("");
+  const dn=!all&&S.done?`<div class="cd" style="border-color:var(--pr)"><b style="color:var(--pr)">${E(S.done)} raqamli buyurtma qabul qilindi.</b> <span class="mu">Chek avtomatik tekshirilmoqda — sahifani yopmang.</span></div>`:"";
+  return `${all?stats(L0):""}${dn}<h2 style="margin:6px 0 14px">${all?"Barcha buyurtmalar":"Buyurtmalarim"}</h2><div class="gc">${chips}</div>
+  <div class="tb2" style="margin-top:14px"><label class="ck"><input type="checkbox" id="sa" ${L.length&&L.every(o=>S.sel[o.id])?"checked":""}> Hammasini tanlash</label><button class="b dg s" id="dl" ${sel.length?"":"disabled"}>Tanlanganlarni oʻchirish (${sel.length})</button></div>
+  ${S.cf&&sel.length?`<div class="cd" style="border-color:var(--er)"><b>${sel.length} ta buyurtma oʻchiriladi.</b> <span class="mu">Maqola va fayllari ham yoʻqoladi, qaytarib boʻlmaydi.</span><div class="ac"><button class="b dg s" id="dy">Ha, oʻchirish</button><button class="b s" id="dn">Bekor qilish</button></div></div>`:""}
+  ${L.map(o=>oCard(o,all)).join("")||'<div class="cd mu c">Bu guruhda buyurtma yoʻq</div>'}`}
+const vurl=n=>{for(const a of Object.values(CAT))for(const v of a)if(v[0]===n)return v[11]||"";return ""};
+function oCard(o,all){
+  const done=o.stage>=last(o),f=fail[o.id],wait=o.pay2&&o.stage===2&&o.chk==="wait",rem=Math.max(0,o.amount-(o.paid||0));
+  const lab=o.rej?"Chek rad etildi":o.chk==="part"?"Qisman toʻlangan":wait?"Nashr toʻlovi kutilmoqda":stg(o),tg=o.rej?"e":o.chk==="part"||wait||o.stage===0?"w":done?"g":"";
+  const tl=STG.slice(0,last(o)+1).map((x,i)=>`<i class="${i<=o.stage&&!o.rej?"d":""}">${stg(o,i)}</i>`).join("");
+  let h=`<div class="cd"><div class="oh"><div><label class="ck"><input type="checkbox" class="sc" data-id="${o.id}" ${S.sel&&S.sel[o.id]?"checked":""}><b>${E(o.no)}</b></label> <span class="mu">· ${D(o.at)}${all?" · "+E(o.email):""}</span><h3 style="font-size:18px;margin:6px 0 4px">${E(o.topic)}</h3><div class="mu" style="font-size:13px">${E(o.fio)} · ${E(o.univ)}, ${E(o.dept)} · ${E(o.lang)}${o.venue?" · "+E(o.venue):""}</div></div><div style="text-align:right"><span class="tag ${tg}">${lab}</span><div style="font:700 20px var(--fd);margin-top:8px">${M(o.amount)}</div></div></div><div class="tl">${tl}</div>`;
+  if(o.stage===0&&!o.rej&&!o.chk)h+=`<div class="mu">Chek avtomatik tekshirilmoqda…</div>`;
+  if(o.chk==="part"&&!o.rej)h+=`<div class="pb">Toʻlangan: <b>${M(o.paid||0)}</b> · Qolgan summa: <b>${M(rem)}</b><div class="mu" style="font-size:13px;margin:4px 0 8px">Qolgan summani shu kartaga oʻtkazing: <b>${CARD}</b></div>${!all?`<button class="b p s" data-rr="${o.id}">Qolgan summa chekini yuborish</button>`:""}</div>`;
+  if(wait&&!all)h+=`<div class="pb">Nashr uchun toʻlov: <b>${M(rem)}</b><div class="mu" style="font-size:13px;margin:4px 0 8px">Kartaga oʻtkazing: <b>${CARD}</b></div><button class="b p s" data-rr="${o.id}">Chek yuborish</button></div>`;
+  if(o.stage===1)h+=`<div class="pg"><b style="width:${Math.round(((o.prog||0)/(o.pt||7))*100)}%"></b></div><div class="mu" style="font-size:13px">${o.mode==="own"?E(o.pl||"Maqola tekshirilmoqda"):STEPS[Math.min(o.prog||0,6)]+" yozilmoqda"} (${o.prog||0}/${o.pt||7}). Sahifani yopmang — tugagach bu yerda koʻrinadi.</div>`;
+  if(o.rej)h+=`<div class="er">Sabab: ${E(o.rej)}</div>${!all?`<div class="ac"><button class="b p s" data-rr="${o.id}">Yangi chek yuborish</button></div>`:""}`;
+  if(f)h+=`<div class="er">${E(f)} <button class="b s" data-a="rt" data-id="${o.id}">Qayta urinish</button></div>`;
+  if(o.stage===3&&!all)h+=`<div class="mu" style="margin-top:10px">Maqolangiz nashr uchun tayyor. Nashrga yuborilgach holat shu yerda yangilanadi.</div>`;
+  if(o.link)h+=`<div style="margin-top:10px">Nashr havolasi: <a href="${E(o.link)}" target="_blank" rel="noopener">${E(o.link)}</a></div>`;
+  if(all&&o.rcData)h+=`<img class="rc" src="${E(o.rcData)}" alt="chek">${o.note?`<div class="mu" style="font-size:13px;margin-top:6px">Avtomatik tekshiruv: ${E(o.note)}</div>`:""}`;
+  const a=[];
+  if(o.stage>=2&&o.mode==="own")a.push(`<button class="b s" data-a="ck" data-id="${o.id}">Tuzatilgan xatolar</button>`);
+  if(o.stage>=2)a.push(`<button class="b p s" data-a="op" data-id="${o.id}">Maqolani koʻrish</button><button class="b s" data-a="dx" data-id="${o.id}">Word yuklab olish</button>`);
+  if(PUB&&o.mode==="own"&&o.stage===2&&!o.venue&&!all)a.push(`<button class="b a s" data-a="pk" data-id="${o.id}">Nashrni tanlash</button>`);
+  if(o.cert)a.push(`<button class="b a s" data-a="ce" data-id="${o.id}">Sertifikat</button>`);
+  if(all){
+    if(o.rej||o.chk==="part")a.push(`<button class="b p s" data-a="ov" data-id="${o.id}">Chekni toʻgʻri deb tasdiqlash</button><button class="b s" data-a="rc2" data-id="${o.id}">Qayta tekshirish</button>`);
+    if(o.venue&&vurl(o.venue))a.push(`<a class="b s" href="${E(vurl(o.venue))}" target="_blank" rel="noopener">Nashr saytiga oʻtish</a>`);
+    if(o.stage===3)a.push(`<button class="b p s" data-a="s4" data-id="${o.id}">Nashrga yuborildi</button>`);
+    if(o.stage===4)a.push(`<input type="text" id="lk-${o.id}" placeholder="Nashr havolasi" style="width:240px;padding:8px 12px"><button class="b a s" data-a="s5" data-id="${o.id}">Nashr etildi</button>`);
+    if(o.stage>=4)a.push(`<button class="b s" data-a="cu" data-id="${o.id}">${o.cert?"Sertifikatni almashtirish":"Sertifikat yuklash"}</button>`);
+    if(o.stage>=1)a.push(`<button class="b s" data-a="rw" data-id="${o.id}">${o.mode==="own"?"Qayta tuzatish":"Qayta yozish"}</button>`);
+  }
+  return h+(a.length?`<div class="ac">${a.join("")}</div>`:"")+"</div>";
+}
+// ===== Avtomatik jarayon =====
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toBlob(d){const [h,b]=d.split(","),m=h.match(/:(.*?);/)[1],s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:m})}
+function resume(){
+  if(!db||!S.user)return;
+  (admin?orders:orders.filter(o=>o.email===S.user.email)).forEach(o=>{if(run.has(o.id)||fail[o.id])return;
+    if((o.stage===0||(o.pay2&&o.stage===2))&&!o.rej&&!o.chk&&o.rcData)verify(o);else if(o.stage===1)o.mode==="own"?checkOwn(o):pipeline(o)})}
+async function verify(o){
+  run.add(o.id);const U=p=>db.doc("orders/"+o.id).update(p),need=o.amount-(o.paid||0);
+  try{
+    const dup=orders.find(x=>x.id!==o.id&&x.rcHash&&x.rcHash===o.rcHash&&!x.rej&&x.at<o.at);
+    if(dup)await U({rej:"Bu chek rasmi avval boshqa buyurtmada ishlatilgan.",chk:"rej"});
+    else{
+      const sm=await claude.use("sample"),lim=sm&&await sm.limits();
+      if(!lim||!lim.images){fail[o.id]="Chekni tekshirish hozir mavjud emas. Keyinroq qayta urinib koʻring."}
+      else{
+        const r=await sm.json(`Bu rasm bank oʻtkazmasi chekimi? Faqat JSON qaytar: {"isReceipt":true/false,"amount":raqam yoki null (soʻmda, faqat oʻtkazilgan summa),"card":"qabul qiluvchi karta raqamining koʻringan raqamlari yoki null","success":true/false/null,"date":"YYYY-MM-DD yoki null","editedSigns":true/false (rasm tahrirlangan yoki soxta koʻrinsa),"note":"qisqa izoh"}`,{images:[toBlob(o.rcData)],cache:false});
+        const dg=String(r.card||"").replace(/\D/g,""),age=r.date?(Date.now()-new Date(r.date).getTime())/864e5:null,note=`${r.amount!=null?M(r.amount):"summa aniqlanmadi"}, karta: ${r.card||"koʻrinmadi"}, sana: ${r.date||"—"}. ${r.note||""}`;
+        const bad=m=>U({rej:m,chk:"rej",note}),ref=new Date(o.rcAt||o.at).toLocaleDateString("sv-SE"),dd=r.date&&!isNaN(Date.parse(r.date))?Math.round((Date.parse(r.date)-Date.parse(ref))/864e5):null;
+        if(!r.isReceipt)await bad("Yuklangan rasm toʻlov cheki emas. Aniq chek rasmini yuboring.");
+        else if(r.success===false)await bad("Chekda toʻlov muvaffaqiyatsiz koʻrinmoqda.");
+        else if(r.amount==null)await bad("Chekda summa aniq koʻrinmayapti. Summa va karta raqami koʻringan aniq chek yuboring.");
+        else if(dg.length<4)await bad("Chekda qabul qiluvchi karta raqami koʻrinmayapti. Karta raqami koʻringan chek yuboring.");
+        else if(!dg.endsWith("8304"))await bad("Chekdagi qabul qiluvchi karta bizning karta emas. Toʻgʻri kartaga oʻtkazing.");
+        else if(r.editedSigns)await bad("Chek tahrirlangan koʻrinmoqda. Bank ilovasidan olingan asl chekni yuboring.");
+        else if(dd==null)await bad("Chekda sana koʻrinmayapti. Sana va vaqt koʻringan chek yuboring.");
+        else if(Math.abs(dd)>1)await bad(`Chek sanasi (${r.date}) bugungi sanaga mos emas. Faqat bugun qilingan toʻlov cheki qabul qilinadi.`);
+        else if(r.amount>need*1.02)await bad(`Chekdagi summa (${M(r.amount)}) kerakli summadan (${M(need)}) ortiq. Bu avvalgi toʻlov cheki yoki notoʻgʻri chek boʻlishi mumkin — aniq summani oʻtkazib, yangi chek yuboring.`);
+        else if(r.amount<need*.98)await U({paid:(o.paid||0)+r.amount,chk:"part",note});
+        else await U({stage:o.mode==="pubonly"?3:(o.pay2&&o.stage===2?3:1),chk:"auto",paid:(o.paid||0)+r.amount,note,prog:0});
+      }
+    }
+  }catch(e){fail[o.id]="Chekni tekshirib boʻlmadi. Qayta urinib koʻring."}
+  run.delete(o.id);render();
+}
+const TW="Siz tajribali ilmiy maqola muallifisiz. Rasmiy akademik uslubda yozing. Faqat haqiqatan mavjud, ishonchli maʼlumotlardan foydalaning: raqam va fikrlarning manbasini matnning oʻzida nomi bilan eslang (masalan, «Markaziy bank maʼlumotlariga koʻra, 2025-yilda…» yoki «DeAngelo (1981) modeliga koʻra…»); aniq raqamni bilmasangiz oʻylab topmang. QOIDALAR: (1) Matnda [1], [2] kabi raqamli havolalar, snoska va qavs ichida manba raqamlari UMUMAN ishlatilmasin. (2) Sarlavha yozmang. (3) Abzaslarni minimal qiling: bobni 2–4 ta uzun abzasdan (har biri kamida 150 soʻz) iborat qiling; qisqa abzaslar, roʻyxat va raqamlash yozmang. (4) Formulalarni alohida qatorda, bitta satrda $$ formula $$ koʻrinishida yozing; indekslar _{...}, darajalar ^{...} bilan; yunon harflari va Unicode belgilari (Δ, Σ, β, ε, ×, ·, ≈, ≤) ishlating; teskari slesh bilan boshlanadigan LaTeX buyruqlari ishlatilmasin; kasr uchun (surat)/(maxraj) yozing; formuladan keyingi abzasda «bunda …» deb belgilarni izohlang. (5) Jadvalda faqat mazmun ustunlari boʻlsin, «Manba» ustuni boʻlmasin.";
+function tidy(t,one){
+  t=t.replace(/\s*\[\d+(?:\s*[,;–-]\s*\d+)*\]/g,"");
+  const B=t.trim().split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),O=[],wc=s=>s.split(/\s+/).length;let cur="";
+  const hard=b=>b.split("\n").some(l=>l.startsWith("|"))||b.startsWith("$$")||/^(Jadval|Таблица|Table)\s*\d/i.test(b);
+  for(let b of B){
+    if(hard(b)){if(cur)O.push(cur);cur="";O.push(b);continue}
+    b=b.replace(/\n+/g," ").replace(/^(\d+[.)]|[-•*])\s+/,"");
+    if(!cur)cur=b;else if(one||wc(cur)<170)cur+=" "+b;else{O.push(cur);cur=b}}
+  if(cur)O.push(cur);return O.join("\n\n")}
+async function pipeline(o){
+  run.add(o.id);const lg=LG[o.lang]||"uz",H=HD[lg],AR=db.doc("articles/"+o.id),U=p=>db.doc("orders/"+o.id).update(p);
+  try{
+    const sm=await claude.use("sample");if(!sm)throw 0;
+    const s0=await AR.get();let P=(s0.exists&&s0.data().parts)||{};
+    const base=`Mavzu: ${o.topic}\nMaqola tili: ${LN[lg]}\n${o.field?"Soha: "+o.field+"\n":""}`;
+    const ctx=()=>`${TW}\n${base}\nIshonchli manbalar (matnda muallif va yil bilan eslang, raqamli havola yozmang):\n${(P.plan.refs||[]).map(r=>"- "+r).join("\n")}\nTayyor faktlar:\n${(P.plan.facts||[]).join("\n")}`;
+    const spec=[
+      ["plan",null],
+      ["kirish",`KIRISH bobini yozing (~450 soʻz): mavzu dolzarbligi, muammo, tadqiqot maqsadi va vazifalari. Aniq raqamlar bilan.`],
+      ["adab",`ADABIYOTLAR TAHLILI bobini yozing (~600 soʻz): nazariy yondashuvlar va olimlarning qarashlarini (muallif va yil bilan) solishtirib tahlil qiling.`],
+      ["metod",`TADQIQOT METODOLOGIYASI bobini yozing (~350 soʻz): maʼlumot manbalari, usullar va koʻrsatkichlarni hisoblash. Kamida 2 ta formulani $$ formula $$ koʻrinishida alohida qatorda keltiring va «bunda …» bilan izohlang.`],
+      ["nat",`NATIJALAR VA MUHOKAMA bobini yozing (~900 soʻz): kamida 2 ta jadval (markdown jadval; jadvaldan oldin alohida qatorda «Jadval N. nomi»; «Manba» ustunisiz), jadvallar tahlili, muammolar va omillar muhokamasi.`],
+      ["xul",`XULOSA VA TAKLIFLAR bobini BITTA yaxlit abzasda yozing (~350 soʻz): asosiy xulosalar va 4–5 ta amaliy taklifni raqamlamasdan va yangi qatordan boshlamasdan, «Birinchidan…, ikkinchidan…» kabi matn ichida bayon qiling.`],
+      ["abs",null]];
+    for(let i=0;i<spec.length;i++){
+      const [k,q]=spec[i];if(P[k])continue;await U({prog:i});let v;
+      if(k==="plan")v=await sm.json(`${base}Ushbu mavzudagi ilmiy maqola uchun reja tuzing. Faqat JSON: {"title":{"uz":"SARLAVHA bosh harflarda","en":"TITLE IN CAPS","ru":"ЗАГОЛОВОК ЗАГЛАВНЫМИ"},"refs":[15–18 ta HAQIQATAN mavjud va aniq bilgan manbalar, Vancouver uslubida (muallif, nom, jurnal, yil;tom(son):sahifa). DOI/URL faqat 100% ishonchli boʻlsa],"facts":[10–14 ta ishonchli fakt/raqam, har biri davr va manba nomi bilan, raqamli havolasiz]}. Manbalar mavzuga mos va xilma-xil boʻlsin (xalqaro va mahalliy).`,{modelTier:"complex",cache:false});
+      else if(k==="abs")v=await sm.json(`${ctx()}\nMaqolaning tayyor boʻlimlari:\n${["kirish","nat","xul"].map(x=>P[x].slice(0,1800)).join("\n---\n")}\n\nUch tilda annotatsiya yozing (har biri BITTA abzas, ~170 soʻz: dolzarblik, maqsad, usullar, asosiy natijalar raqamlar bilan, xulosa; raqamli havolasiz). Faqat JSON: {"uz":{"t":"annotatsiya","k":"kalit soʻzlar vergul bilan (6 ta)"},"en":{...},"ru":{...}}`,{modelTier:"complex",cache:false});
+      else v=tidy((await sm(`${ctx()}\n${q}\nOldingi bobdan parcha: ${(P[spec[i-1][0]]||"").toString().slice(-500)}`,{modelTier:"complex",cache:false})).text,k==="xul");
+      P[k]=v;await AR.set({parts:P,at:Date.now()});
+    }
+    const t=P.plan.title,B=(k,i)=>`## ${H[i]}\n\n${P[k].trim()}\n\n`;
+    const ab=(l,hd)=>`## ${hd}\n\n${l==="uz"?"":`**${t[l]}**\n\n`}${P.abs[l].t.replace(/\s+/g," ")}\n\n**${l==="uz"?"Kalit soʻzlar":l==="en"?"Keywords":"Ключевые слова"}:** ${P.abs[l].k}.\n\n`;
+    const grp=o.grp?(lg==="ru"?`студент группы ${o.grp} `:lg==="en"?`student of group ${o.grp}: `:`${o.grp} guruh talabasi `):"";
+    const ra=[];if(o.sup){ra.push(`${o.univ}${o.supPos?", "+o.supPos:""}`);ra.push(o.sup)}ra.push(`${o.univ}, ${o.dept}`);ra.push(grp+o.fio);
+    const md=`# ${t[lg]}\n\n${ra.map(x=>">> "+x).join("\n")}\n\n`+ab("uz","ANNOTATSIYA")+ab("en","ABSTRACT")+ab("ru","АННОТАЦИЯ")+B("kirish",0)+B("adab",1)+B("metod",2)+B("nat",3)+B("xul",4)+`## ${H[5]}\n\n${P.plan.refs.map(r=>"- "+r).join("\n")}\n`;
+    await AR.set({parts:P,md,at:Date.now()});
+    await U({stage:o.venue?3:2,prog:7});
+  }catch(e){fail[o.id]="Maqolani yozish toʻxtadi — «Qayta urinish»ni bosing (jarayon qolgan joyidan davom etadi)."}
+  run.delete(o.id);render();
+}
+async function readFile(f){const n=f.name.toLowerCase();
+  if(n.endsWith(".docx")){const z=await JSZip.loadAsync(f),x=await z.file("word/document.xml").async("string");return x.replace(/<\/w:p>/g,"\n").replace(/<w:tab\/>/g," ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'")}
+  if(/\.(txt|md)$/.test(n))return await f.text();throw 0}
+async function checkOwn(o){
+  run.add(o.id);const AR=db.doc("articles/"+o.id),U=p=>db.doc("orders/"+o.id).update(p),lg=LG[o.lang]||"uz";
+  try{
+    const sm=await claude.use("sample");if(!sm)throw 0;
+    const d0=await AR.get(),d=d0.exists?d0.data():{},src=d.src;if(!src)throw 0;
+    let A=d.an;
+    if(!A){await U({prog:0,pt:4,pl:"Maqola talablar boʻyicha tahlil qilinmoqda"});
+      A=await sm.json(`${o.rem?`Ustozning izohlari (albatta hisobga oling): ${o.rem}\n\n`:""}Quyidagi ilmiy maqolani jurnallarga topshirish talablari boʻyicha tekshiring: sarlavha, uch tilda annotatsiya va kalit soʻzlar, tuzilma (kirish, adabiyotlar tahlili, metodologiya, natijalar, xulosa), imlo va uslub xatolari, mantiqiy nomuvofiqliklar, jadval va formulalar, adabiyotlar roʻyxatining rasmiylashtirilishi, abzaslar. Faqat JSON: {"title":"maqola sarlavhasi BOSH HARFLARDA","hasAbs":true/false (uch tilda annotatsiya bor),"issues":[{"t":"topilgan muammo","fix":"qanday tuzatiladi"}] (6–14 ta eng muhim muammo)}.\n\nMATN:\n${src.slice(0,30000)}`,{modelTier:"complex",cache:false});
+      await AR.update({an:A})}
+    const par=src.split(/\n+/),CH=[];let c="";par.forEach(x=>{if((c+x).length>6000&&c){CH.push(c);c=""}c+=x+"\n"});if(c)CH.push(c);
+    const parts=d.fx||[];
+    for(let i=parts.length;i<CH.length;i++){
+      await U({prog:1+Math.min(i,1),pt:4,pl:`Matn tuzatilmoqda (${i+1}/${CH.length})`});
+      const r=await sm(`${o.rem?`Ustozning izohlari (albatta hisobga oling): ${o.rem}\n\n`:""}Ilmiy maqolaning quyidagi qismini jurnal talablariga moslab tahrir qiling: imlo, uslub, mantiq va rasmiylashtirish xatolarini tuzating; maʼnoni, raqamlarni va manbalarni oʻzgartirmang; tuzilmani saqlang. Boʻlim sarlavhalarini «## SARLAVHA» koʻrinishida, formulalarni alohida qatorda $$ formula $$ (indeks _{...}, daraja ^{...}), kasrni (surat)/(maxraj) koʻrinishida yozing; LaTeX buyruqlari (teskari slesh bilan boshlanadigan) va matn ichida $...$ ishlatilmasin; jadvallarni markdown jadval koʻrinishida yozing. Bosh sarlavha va muallif maʼlumotini yozmang. Faqat tuzatilgan matnni qaytaring, izohsiz.\n\n${CH[i]}`,{modelTier:"complex",cache:false});
+      parts.push(r.text);await AR.update({fx:parts})}
+    let ab=d.ab;
+    const bodyT=parts.join("\n"),hu=/^\s*(#+\s*)?ANNOTATSIYA\b/im.test(bodyT),he=/^\s*(#+\s*)?ABSTRACT\b/im.test(bodyT),hr=/^\s*(#+\s*)?АННОТАЦИЯ\b/im.test(bodyT);
+    if(!(hu&&he&&hr)&&!ab){await U({prog:3,pt:4,pl:"Annotatsiyalar yozilmoqda"});
+      ab=await sm.json(`Maqola sarlavhasi: ${A.title}\nMaqola matni boshi:\n${parts.join("\n").slice(0,6000)}\n\nUch tilda annotatsiya yozing (har biri BITTA abzas, ~150 soʻz). Faqat JSON: {"uz":{"t":"..","k":"6 ta kalit soʻz vergul bilan"},"en":{"t":"..","k":".."},"ru":{"t":"..","k":".."},"tEn":"INGLIZCHA SARLAVHA","tRu":"РУССКИЙ ЗАГОЛОВОК"}`,{modelTier:"complex",cache:false});
+      await AR.update({ab})}
+    const grp=o.grp?(lg==="ru"?`студент группы ${o.grp} `:lg==="en"?`student of group ${o.grp}: `:`${o.grp} guruh talabasi `):"",ra=[];
+    if(o.sup){ra.push(`${o.univ}${o.supPos?", "+o.supPos:""}`);ra.push(o.sup)}ra.push(`${o.univ}, ${o.dept}`);ra.push(grp+o.fio);
+    const abs=ab?(hu?"":`## ANNOTATSIYA\n\n${ab.uz.t}\n\n**Kalit soʻzlar:** ${ab.uz.k}.\n\n`)+(he?"":`## ABSTRACT\n\n**${ab.tEn}**\n\n${ab.en.t}\n\n**Keywords:** ${ab.en.k}.\n\n`)+(hr?"":`## АННОТАЦИЯ\n\n**${ab.tRu}**\n\n${ab.ru.t}\n\n**Ключевые слова:** ${ab.ru.k}.\n\n`):"";
+    const md=`# ${A.title||o.topic}\n\n${ra.map(x=>">> "+x).join("\n")}\n\n${abs}${parts.join("\n\n")}\n`;
+    await AR.update({md,issues:A.issues||[]});
+    await U({stage:2,prog:0,issues:(A.issues||[]).length});
+  }catch(e){fail[o.id]="Maqolani tekshirish toʻxtadi — «Qayta urinish»ni bosing (jarayon qolgan joyidan davom etadi)."}
+  run.delete(o.id);render();
+}
+async function showIssues(o){
+  const s=await db.doc("articles/"+o.id).get(),I=(s.exists&&s.data().issues)||[],v=document.createElement("div");v.className="mdl";
+  v.innerHTML=`<div class="bx"><h2>Tuzatilgan xatolar</h2><div class="mu" style="margin:6px 0 12px">Quyidagi xatolar topildi va maqolada avtomatik tuzatildi.</div><ul class="wl">${I.map(x=>`<li><b>${E(x.t)}</b><br><span class="mu">Tuzatish: ${E(x.fix)}</span></li>`).join("")||'<li class="okl">Jiddiy muammo topilmadi</li>'}</ul><div class="ft"><button class="b p" id="x1">Yopish</button></div></div>`;
+  document.body.appendChild(v);v.onclick=e=>{if(e.target===v)v.remove()};v.querySelector("#x1").onclick=()=>v.remove()}
+let rrT=null;
+async function rrUp(e){const f=e.target.files[0];e.target.value="";if(!f||!rrT||!db)return;try{const d=await shrink(f);await db.doc("orders/"+rrT).update({rcData:d,rcHash:await hash(d,"r"),rej:"",chk:null,note:"",rcAt:Date.now()})}catch(x){}}
+async function delOrders(ids){for(const id of ids){for(const c of["orders","articles","certs"])try{await db.doc(c+"/"+id).delete()}catch(e){}}S.sel={};S.cf=false;render()}
+// ===== Hujjatlar =====
+const subsup=t=>t.replace(/_\{([^}]*)\}|_([A-Za-z0-9])/g,(m,a,b)=>"<sub>"+(a||b)+"</sub>").replace(/\^\{([^}]*)\}|\^([A-Za-z0-9])/g,(m,a,b)=>"<sup>"+(a||b)+"</sup>");
+const sb=t=>t.split(/(https?:\/\/[^\s<]+)/).map((q,i)=>i%2?q:subsup(q)).join("");
+function balanced(s,i){let d=0;for(let k=i;k<s.length;k++){if(s[k]==="{")d++;else if(s[k]==="}"){d--;if(!d)return k}}return -1}
+const GR={alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",theta:"θ",lambda:"λ",mu:"μ",pi:"π",rho:"ρ",sigma:"σ",tau:"τ",phi:"φ",omega:"ω",Delta:"Δ",Sigma:"Σ",sum:"Σ",cdot:"·",times:"×",leq:"≤",le:"≤",geq:"≥",ge:"≥",approx:"≈",neq:"≠",ne:"≠",pm:"±",infty:"∞",to:"→",rightarrow:"→",ln:"ln",log:"log",min:"min",max:"max",lim:"lim",quad:" ",qquad:" "};
+function tex(s){
+  let o="";
+  for(let i=0;i<s.length;){
+    const c=s[i];
+    if(c==="\\"){
+      const m=s.slice(i+1).match(/^([A-Za-z]+|.)/);if(!m){i++;continue}
+      const w=m[1];i+=1+w.length;
+      const sk=()=>{while(s[i]===" ")i++};
+      if(w==="frac"||w==="dfrac"){sk();if(s[i]==="{"){const e=balanced(s,i);if(e>0){const A=tex(s.slice(i+1,e));i=e+1;sk();if(s[i]==="{"){const e2=balanced(s,i);if(e2>0){const B=tex(s.slice(i+1,e2));i=e2+1;o+="("+A+")/("+B+")"}}}}continue}
+      if(["text","mathrm","mathbf","textbf","operatorname","mbox","mathit"].includes(w)){sk();if(s[i]==="{"){const e=balanced(s,i);if(e>0){o+=tex(s.slice(i+1,e));i=e+1}}continue}
+      if(w==="sqrt"){sk();if(s[i]==="{"){const e=balanced(s,i);if(e>0){o+="√("+tex(s.slice(i+1,e))+")";i=e+1}}continue}
+      if(w==="left"||w==="right"){if(s[i]==="."){i++}continue}
+      if(GR[w]!=null){o+=GR[w];continue}
+      if(/^[,;:! ]$/.test(w)){o+=" ";continue}
+      if("%$&_#{}".includes(w)){o+=w;continue}
+      o+=w;continue}
+    if(c==="{"){const e=balanced(s,i);if(e>0){const inner=tex(s.slice(i+1,e)),pv=o.slice(-1);o+=(pv==="_"||pv==="^")?"{"+inner+"}":inner;i=e+1;continue}}
+    o+=c;i++}
+  return o}
+function fixF(md){return md.split("\n").map(l=>{
+  if(l.trim().startsWith("$$"))return "$$ "+tex(l.replace(/\$\$/g,"").trim())+" $$";
+  if(l.includes("$"))l=l.replace(/\$(?! )([^$\n]+?)(?<! )\$/g,(m,x)=>tex(x));
+  if(/\\[A-Za-z]/.test(l))l=tex(l);
+  return l}).join("\n")}
+function md2h(s){
+  const il=t=>sb(E(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")),L=s.split("\n");let h="",i=0;
+  while(i<L.length){const l=L[i];
+    if(l.startsWith("# ")){h+=`<h1>${il(l.slice(2))}</h1>`;i++}
+    else if(l.startsWith("## ")){h+=`<h2>${il(l.slice(3))}</h2>`;i++}
+    else if(l.startsWith(">> ")){h+=`<p class="ra">${il(l.slice(3))}</p>`;i++}
+    else if(l.startsWith("$$")){h+=`<p class="fm2">${il(l.replace(/\$\$/g,"").trim())}</p>`;i++}
+    else if(l.startsWith("|")){const R=[];while(i<L.length&&L[i].startsWith("|")){if(!/^\|[\s:|-]+\|?$/.test(L[i]))R.push(L[i].split("|").slice(1,-1).map(x=>x.trim()));i++}h+="<table>"+R.map((r,j)=>"<tr>"+r.map(c=>j?`<td>${il(c)}</td>`:`<th>${il(c)}</th>`).join("")+"</tr>").join("")+"</table>"}
+    else if(l.trim()){h+=`<p>${il(l.replace(/^- /,""))}</p>`;i++}else i++}
+  return h}
+async function getMd(o){const s=await db.doc("articles/"+o.id).get();return s.exists&&s.data().md?fixF(s.data().md):null}
+async function openArt(o){const md=await getMd(o);if(!md)return;const v=document.createElement("div");v.className="ov";v.innerHTML=`<div class="bar"><button class="b p s" onclick="print()">Chop etish / PDF</button><button class="b s" id="cl">Yopish</button></div><div class="paper">${md2h(md)}</div>`;document.body.appendChild(v);v.querySelector("#cl").onclick=()=>v.remove()}
+async function docx(o){
+  const md=await getMd(o);if(!md||!window.JSZip)return;const X=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const run=(tx,bold,sz,va)=>`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${bold?"<w:b/>":""}${va?`<w:vertAlign w:val="${va}"/>`:""}<w:sz w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${X(tx)}</w:t></w:r>`;
+  const sub0=(s,bold,sz)=>s.split(/(_\{[^}]*\}|_[A-Za-z0-9]|\^\{[^}]*\}|\^[A-Za-z0-9])/).map(p=>{if(!p)return"";if(p[0]==="_"||p[0]==="^"){let x=p.slice(1);if(x[0]==="{")x=x.slice(1,-1);return run(x,bold,sz,p[0]==="_"?"subscript":"superscript")}return run(p,bold,sz)}).join("");
+  const sub=(s,bold,sz)=>s.split(/(https?:\/\/\S+)/).map((q,i)=>i%2?run(q,bold,sz):sub0(q,bold,sz)).join("");
+  const R=(t,b,sz=28)=>t.split("**").map((s,i)=>s?sub(s,i%2||b,sz):"").join("");
+  const P=(t,jc,b)=>`<w:p><w:pPr><w:jc w:val="${jc||"both"}"/><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr>${R(t,b)}</w:p>`,L=md.split("\n");let b="",i=0;
+  while(i<L.length){const l=L[i];
+    if(l.startsWith("# ")){b+=P(l.slice(2),"center",1);i++}else if(l.startsWith("## ")){b+=P(l.slice(3),"left");i++}
+    else if(l.startsWith(">> ")){b+=P(l.slice(3),"right");i++}else if(l.startsWith("$$")){b+=P(l.replace(/\$\$/g,"").trim(),"center");i++}
+    else if(l.startsWith("|")){const T=[];while(i<L.length&&L[i].startsWith("|")){if(!/^\|[\s:|-]+\|?$/.test(L[i]))T.push(L[i].split("|").slice(1,-1).map(x=>x.trim()));i++}
+      const bd=["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:color="333333"/>`).join("");
+      b+=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${bd}</w:tblBorders></w:tblPr>`+T.map((r,j)=>"<w:tr>"+r.map(c=>`<w:tc><w:p><w:pPr><w:jc w:val="left"/></w:pPr>${R(c,!j,24)}</w:p></w:tc>`).join("")+"</w:tr>").join("")+"</w:tbl>"+P("")}
+    else if(l.trim()){b+=P(l.replace(/^- /,""));i++}else i++}
+  const z=new JSZip();z.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file("word/document.xml",`<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`);
+  try{const d=await claude.use("downloads");await d.save({filename:`maqola-${o.no}.docx`,data:await z.generateAsync({type:"blob"})})}catch(e){}
+}
+async function showCert(o){
+  const s=await db.doc("certs/"+o.id).get();if(!s.exists)return;const c=s.data(),v=document.createElement("div");v.className="ov";
+  v.innerHTML=`<div class="bar"><a class="b p s" href="${E(c.u)}" ${c.t==="pdf"?'target="_blank" rel="noopener"':`download="sertifikat-${E(o.no)}.jpg"`}>${c.t==="pdf"?"PDF ochish":"Yuklab olish"}</a><button class="b s" id="cl">Yopish</button></div>${c.t==="pdf"?"":`<div class="cv"><img src="${E(c.u)}" alt="Sertifikat"></div>`}`;
+  document.body.appendChild(v);v.querySelector("#cl").onclick=()=>v.remove()}
+let certTo=null;
+async function certUp(e){
+  const f=e.target.files[0];e.target.value="";if(!f||!certTo||!db)return;const id=certTo;
+  try{let c;if(f.type==="application/pdf"){const as=await claude.use("assets");c={t:"pdf",u:(await as.upload(f)).url}}else c={t:"img",u:await shrink(f)};
+    await db.doc("certs/"+id).set(c);await db.doc("orders/"+id).update({cert:true})}catch(x){fail[id]="Sertifikatni yuklab boʻlmadi.";render()}
+}
+// ===== Hodisalar =====
+const keep=()=>{S.f={topic:$("#tp").value.trim(),univ:$("#un").value.trim(),dept:$("#dp").value.trim(),fio:$("#fi").value.trim(),grp:$("#gr").value.trim(),sup:$("#sp").value.trim(),supPos:$("#sq").value.trim(),rem:$("#rm")?$("#rm").value.trim():"",lang:$("#lg2").value}};
+function shrink(f){return new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{let w=1100,q=.72,d;for(;;){const k=Math.min(1,w/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",q);if(d.length<150000||w<400)break;w*=.8;q=Math.max(.5,q-.05)}URL.revokeObjectURL(u);ok(d)};i.onerror=no;i.src=u})}
+function bind(){
+  const q=s=>document.querySelectorAll(s),on=(s,f)=>{const e=$(s);if(e)e.onclick=f},U=(id,p)=>db.doc("orders/"+id).update(p);
+  q("[data-t]").forEach(b=>b.onclick=e=>{e.preventDefault();S.tab=b.dataset.t;S.err="";S.prov=null;render()});
+  q("[data-p]").forEach(b=>b.onclick=()=>{S.prov=b.dataset.p;S.err="";render()});
+  on("#rg",async()=>{const e=$("#re").value.trim().toLowerCase(),p=$("#rp").value;S.err="";
+    if(!/^\S+@\S+\.\S+$/.test(e))S.err="Email manzilni toʻgʻri kiriting.";else if(p.length<6)S.err="Parol kamida 6 belgi boʻlsin.";else if(p!==$("#rq").value)S.err="Parollar mos emas.";else if(!db)S.err="Baza ulanmagan.";
+    if(!S.err)try{const d=db.doc("accounts/"+key(e));if((await d.get()).exists)S.err="Bu email bilan hisob bor — «Kirish» boʻlimidan foydalaning.";else{await d.set({email:e,provider:S.prov,h:await hash(p,e),at:Date.now(),last:Date.now(),n:1});return setU({email:e})}}catch(x){S.err="Xatolik, qayta urinib koʻring."}render()});
+  on("#lg",async()=>{const e=$("#le").value.trim().toLowerCase(),p=$("#lp").value;S.err="";
+    if(!db)S.err="Baza ulanmagan.";else try{const s=await db.doc("accounts/"+key(e)).get();if(!s.exists||s.data().h!==await hash(p,e))S.err="Email yoki parol notoʻgʻri.";else{try{await db.doc("accounts/"+key(e)).update({last:Date.now(),n:(s.data().n||0)+1})}catch(z){}return setU({email:e})}}catch(x){S.err="Xatolik, qayta urinib koʻring."}render()});
+  on("#al",async()=>{const l=$("#alg").value.trim(),p=$("#apw").value;if(await hash(p,l)===ADM){admin=true;setU({email:"admin",admin:true})}else{S.err="Login yoki parol notoʻgʻri.";render()}});
+  q("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;S.f={lang:"Oʻzbek"};S.field=S.venue=null;S.src="";S.fname="";S.err="";S.view="form";render()});
+  on("#hm",()=>{S.view="home";render()});
+  if($("#sf"))$("#sf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.src=await readFile(f);S.fname=f.name;$("#sfn").textContent=f.name+" ("+S.src.length+" belgi)"}catch(x){S.src="";S.fname="";$("#sfn").textContent="Faylni oʻqib boʻlmadi. .docx yoki .txt yuboring."}};
+  on("#nx",()=>{keep();const f=S.f;S.err=(!f.topic||!f.univ||!f.dept||!f.fio)?"Barcha majburiy maydonlarni toʻldiring.":(S.mode==="own"||S.mode==="pubonly")&&!S.src?"Maqola faylini yuklang.":"";if(!S.err)S.view=PB()?"field":"rev";render()});
+  q("[data-fl]").forEach(b=>b.onclick=()=>{S.field=b.dataset.fl;S.venue=null;render()});
+  q("input[name=vn]").forEach(r=>r.onchange=()=>S.venue=+r.value);
+  on("#go",()=>{S.err=S.venue==null?"Nashrni tanlang.":"";if(!S.err)S.view="rev";render()});
+  on("#ed",()=>{S.view="form";render()});on("#ev",()=>{S.view="field";render()});on("#pg",()=>{S.view="pay";S.err="";render()});
+  on("#bk",()=>{const v=S.view;S.view=v==="pay"?"rev":v==="rev"?(PB()?"field":"form"):v==="field"?"form":v==="pick"?"orders":"home";S.err="";render()});
+  if($("#rc"))$("#rc").onchange=async e=>{const f=e.target.files[0];S.rc=null;$("#pv").innerHTML="";if(f)try{S.rc=await shrink(f);$("#pv").innerHTML=`<img class="rc" src="${S.rc}">`}catch(x){S.err="Rasmni oʻqib boʻlmadi."}};
+  on("#sd",send);on("#free",sendFree);
+  q("[data-i]").forEach(b=>b.onclick=()=>info(+b.dataset.i));
+  q("[data-bf]").forEach(b=>b.onclick=()=>{S.bf=b.dataset.bf;render()});
+  q("[data-og]").forEach(b=>b.onclick=()=>{S.og=b.dataset.og;render()});
+  q("[data-pf]").forEach(b=>b.onclick=()=>{S.pf=b.dataset.pf;render()});
+  q("input[name=pv]").forEach(r=>r.onchange=()=>{S.pv=+r.value;$("#pgo").disabled=false});
+  on("#pgo",async()=>{const o=orders.find(x=>x.id===S.pk),a=ALL[S.pv];if(!o||!a)return;await U(o.id,{venue:a[1],field:a[0],amount:(o.paid||CHECK)+a[4],pay2:true,chk:"wait",rcData:"",rcHash:"",rej:"",note:""});S.view="orders";S.og="all";S.pv=null;render()});
+  q(".sc").forEach(c=>c.onchange=()=>{S.sel=S.sel||{};S.sel[c.dataset.id]=c.checked;S.cf=false;render()});
+  on("#sa",()=>{const L0=admin?orders:orders.filter(o=>o.email===S.user.email),g=S.og||"all",L=ofl(L0,g),all=L.every(o=>S.sel[o.id]);L.forEach(o=>S.sel[o.id]=!all);S.cf=false;render()});
+  on("#dl",()=>{S.cf=true;render()});on("#dn",()=>{S.cf=false;render()});
+  on("#dy",()=>delOrders(Object.keys(S.sel).filter(k=>S.sel[k])));
+  on("#sgo",()=>{S.sg=true;S.sgm="";render()});on("#sgc",()=>{S.sg=false;render()});
+  on("#sgs",async()=>{const t=$("#sgt").value.trim();if(t.length<5)return;try{await db.doc("suggestions/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({email:S.user.email,text:t.slice(0,2000),at:Date.now(),read:false});S.sg=false;S.sgm="Taklifingiz yuborildi. Rahmat!"}catch(e){S.sgm="Yuborib boʻlmadi, qayta urinib koʻring."}render()});
+  q("[data-sg]").forEach(b=>b.onclick=async()=>{const id=b.dataset.id,x=sugg.find(y=>y.id===id);if(!x)return;try{if(b.dataset.sg==="dl")await db.doc("suggestions/"+id).delete();else await db.doc("suggestions/"+id).update({read:!x.read})}catch(e){}});
+  q("[data-vs]").forEach(b=>b.onclick=async()=>{const k=b.dataset.vs;try{await db.doc("venues/"+k).set({price:+$("#vp-"+k).value||0,dl:$("#vd-"+k).value.trim(),hide:$("#vh-"+k).checked});b.textContent="Saqlandi"}catch(e){b.textContent="Xato"}});
+  q("[data-rr]").forEach(b=>b.onclick=()=>{rrT=b.dataset.rr;$("#rr").click()});
+  q("[data-a]").forEach(b=>b.onclick=async()=>{const id=b.dataset.id,o=orders.find(x=>x.id===id),a=b.dataset.a;if(!o)return;
+    if(a==="op")openArt(o);else if(a==="dx")docx(o);else if(a==="ce")showCert(o);else if(a==="ck")showIssues(o);
+    else if(a==="pk"){S.pk=id;S.view="pick";render()}
+    else if(a==="cu"){certTo=id;$("#cf").click()}
+    else if(a==="ov")await U(id,{stage:o.stage===0?(o.mode==="pubonly"?3:1):(o.pay2&&o.stage===2?3:o.stage),chk:"owner",rej:"",paid:o.amount,note:(o.note||"")+" · admin tasdiqladi",prog:0});
+    else if(a==="rc2")await U(id,{rej:"",chk:null,note:""});
+    else if(a==="s4")await U(id,{stage:4});
+    else if(a==="s5")await U(id,{stage:5,link:$("#lk-"+id).value.trim(),pubAt:Date.now()});
+    else if(a==="rw"){delete fail[id];if(o.mode==="own")await db.doc("articles/"+id).update({an:null,fx:[],ab:null,md:null});else await db.doc("articles/"+id).delete();await U(id,{stage:1,prog:0})}
+    else if(a==="rt"){delete fail[id];if(o.stage===0||(o.pay2&&o.stage===2))await U(id,{chk:null});else{o.mode==="own"?checkOwn(o):pipeline(o);render()}}});
+}
+function raMd(o){const lg=LG[o.lang]||"uz",grp=o.grp?(lg==="ru"?`студент группы ${o.grp} `:lg==="en"?`student of group ${o.grp}: `:`${o.grp} guruh talabasi `):"",ra=[];
+  if(o.sup){ra.push(`${o.univ}${o.supPos?", "+o.supPos:""}`);ra.push(o.sup)}ra.push(`${o.univ}, ${o.dept}`);ra.push(grp+o.fio);return ra.map(x=>">> "+x).join("\n")}
+async function sendFree(){
+  const v=venue(),no="M-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const o={...S.f,rcData:"",rcHash:"",no,email:"admin",mode:S.mode,field:S.field||"",venue:v?v[0]:"",amount:total(),stage:S.mode==="pubonly"?3:1,rej:"",paid:total(),chk:"owner",note:"Administrator tomonidan toʻlovsiz yaratilgan",prog:0,at:Date.now(),rcAt:Date.now()};
+  try{if(!db)throw 0;if(S.mode==="own"||S.mode==="pubonly"){const sr=(S.src||"").slice(0,90000);await db.doc("articles/"+no).set(S.mode==="pubonly"?{src:sr,md:`# ${o.topic.toUpperCase()}\n\n${raMd(o)}\n\n${sr}`}:{src:sr})}await db.doc("orders/"+no).set(o)}catch(e){S.err="Yaratib boʻlmadi. Baza ulanmagan boʻlishi mumkin.";return render()}
+  S.view="admin";S.og="all";render();resume();
+}
+async function send(){
+  if(!S.rc){S.err="Chek rasmini tanlang.";return render()}
+  $("#sd").disabled=true;const v=venue(),no="M-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const o={...S.f,rcData:S.rc,rcHash:await hash(S.rc,"r"),no,email:S.user.email,mode:S.mode,field:S.field||"",venue:v?v[0]:"",amount:total(),stage:0,rej:"",paid:0,at:Date.now(),rcAt:Date.now()};
+  try{if(!db)throw 0;if(S.mode==="own"||S.mode==="pubonly"){const sr=(S.src||"").slice(0,90000);await db.doc("articles/"+no).set(S.mode==="pubonly"?{src:sr,md:`# ${o.topic.toUpperCase()}\n\n${raMd(o)}\n\n${sr}`}:{src:sr})}await db.doc("orders/"+no).set(o)}catch(e){S.err="Yuborib boʻlmadi. Baza ulanmagan boʻlishi mumkin.";return render()}
+  S.done=no;S.rc=null;S.view="orders";S.og="all";render();
+}
+init();
+</script></body></html>
